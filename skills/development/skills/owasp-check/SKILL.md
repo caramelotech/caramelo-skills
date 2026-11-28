@@ -106,3 +106,4 @@ SQL Injection. Corrija esses dois pontos antes de qualquer deploy em produção.
 - Combine com ferramentas estáticas (Semgrep, Bandit, ESLint Security) para cobertura completa
 - Priorize vulnerabilidades Críticas e Altas antes de qualquer deploy
 - Combine com a skill `code-review` para uma análise completa de qualidade e segurança
+- Para testar os ataques mais comuns em sites e apps (acessar /admin, trocar ID na URL, alterar preço, pagamento falso, cupom repetido, upload malicioso, prompt injection, `.env` no Git), use a skill `web-attack-check`

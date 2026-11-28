@@ -1,6 +1,6 @@
 # Preferências de desenvolvimento
 
-Procedimento compartilhado pelas skills da categoria `development` (`commit-plan`, `code-review`, `owasp-check`, `unit-test-generator`, `technical-cofounder`, `bruno-collection`, `markitdown`). Cada skill aponta para este arquivo e segue as instruções abaixo antes de começar a tarefa.
+Procedimento compartilhado pelas skills da categoria `development` (`commit-plan`, `code-review`, `owasp-check`, `web-attack-check`, `unit-test-generator`, `technical-cofounder`, `bruno-collection`, `markitdown`). Cada skill aponta para este arquivo e segue as instruções abaixo antes de começar a tarefa.
 
 O objetivo é que a pessoa decida uma vez como quer trabalhar e a skill respeite isso nas próximas chamadas: se ela quiser, o agente trabalha de forma independente, sem parar para esperar respostas.
 
@@ -33,6 +33,11 @@ As preferências são a memória das skills de desenvolvimento entre sessões. �
     "owasp-check": {
       "output": "chat",
       "fixes": "suggest"
+    },
+    "web-attack-check": {
+      "output": "file",
+      "minSeverity": "media",
+      "fixes": "ask"
     },
     "unit-test-generator": {
       "output": "write",
