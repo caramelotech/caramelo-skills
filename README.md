@@ -13,7 +13,7 @@ O repositório tem quatro áreas principais: `skills/` (skills agrupadas por cat
 | [`development`](skills/development) | Qualidade, revisão, segurança e ataques web, testes, commits, collections do Bruno, documentos em Markdown e MVPs |
 | [`writing`](skills/writing)         | Criação de textos, humanização e documentação                               |
 | [`devops`](skills/devops)           | Infraestrutura e containerização                                            |
-| [`design`](skills/design)           | Design systems, UX e animação, e paletas de cores por sensação             |
+| [`design`](skills/design)           | Design systems, UX e animação, design de interface e paletas de cores        |
 | [`study`](skills/study)             | Estudos e produtividade: notas de aula para revisão                         |
 | [`career`](skills/career)           | Carreira: cartas, textos de candidatura e entrevistas                       |
 

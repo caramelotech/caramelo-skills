@@ -1,11 +1,11 @@
 {
   "name": "design",
-  "version": "1.2.0",
-  "description": "Skills de design: aplicação de design systems e princípios de UX e animação em apresentações e sites, e paletas de cores por sensação",
+  "version": "1.3.0",
+  "description": "Skills de design: aplicação de design systems, princípios de UX e animação, princípios de design de interface e paletas de cores por sensação, para apresentações e sites",
   "author": {
     "name": "Caramelo Tech",
     "url": "https://github.com/caramelotech"
   },
   "license": "MIT",
-  "keywords": ["design-system", "presentation", "branding", "html", "pptx", "ux", "usability", "animation", "motion", "accessibility", "ui", "visual-polish", "oklch", "color", "palette", "visual-identity"]
+  "keywords": ["design-system", "presentation", "branding", "html", "pptx", "ux", "usability", "animation", "motion", "accessibility", "ui", "ui-design", "typography", "spacing", "visual-hierarchy", "visual-polish", "oklch", "color", "palette", "visual-identity"]
 }

@@ -31,9 +31,9 @@
     {
       "name": "design",
       "source": "./skills/design",
-      "description": "Design system application, UX and motion principles, and mood-based color palettes for presentations and sites",
+      "description": "Design system application, UX and motion principles, UI design principles and mood-based color palettes for presentations and sites",
       "category": "design",
-      "tags": ["design-system", "presentation", "branding", "ux", "animation", "color-palette"]
+      "tags": ["design-system", "presentation", "branding", "ux", "animation", "ui-design", "color-palette"]
     },
     {
       "name": "study",
