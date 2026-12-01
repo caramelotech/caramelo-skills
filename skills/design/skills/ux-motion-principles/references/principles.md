@@ -6,30 +6,30 @@ Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Joh
 
 ## Sumário
 
-| #   | Princípio            | Pergunta que ele responde                                  |
-| --- | -------------------- | ---------------------------------------------------------- |
-| 1   | Squash & stretch     | O elemento parece físico e responde ao toque?              |
-| 2   | Anticipation         | A pessoa sabe o que vai acontecer antes de agir?           |
-| 3   | Staging              | Para onde o olho vai primeiro?                             |
-| 4   | Pose to pose         | Os estados inicial e final estão bem definidos?            |
-| 5   | Follow through       | As partes relacionadas chegam em ordem e com hierarquia?   |
-| 6   | Slow in & slow out   | A curva de easing é natural e responsiva?                  |
-| 7   | Moving in arcs       | O caminho do movimento parece orgânico e tem origem clara? |
-| 8   | Secondary action     | Há um detalhe que reforça a ação principal sem competir?   |
-| 9   | Snappy timing        | A duração é a menor possível sem ficar abrupta?            |
-| 10  | Exaggerated feedback | O resultado da ação é impossível de não perceber?          |
-| 11  | Solid drawing in 3D  | Luz, sombra, profundidade e perspectiva são coerentes?     |
-| 12  | Overall appeal       | O conjunto tem personalidade e consistência?               |
-| 13  | Fitts's law          | O alvo está perto e grande o bastante?                     |
-| 14  | Bigger hit areas     | A área clicável é maior que o ícone visível?               |
-| 15  | Hick's law           | Há opções demais para decidir rápido?                      |
-| 16  | Miller's law         | A informação está agrupada em blocos que cabem na memória? |
-| 17  | Doherty threshold    | O sistema responde em menos de 400 ms?                     |
-| 18  | Postel's law         | A entrada aceita as variações que as pessoas digitam?      |
-| 19  | Jakob's law          | Funciona como os sites que a pessoa já conhece?            |
-| 20  | Frequency of use     | Quantas vezes por dia a pessoa vê essa animação?           |
+| #   | Princípio                                  | Pergunta que ele responde                                  |
+| --- | ------------------------------------------ | ---------------------------------------------------------- |
+| 1   | Squash & stretch (comprime e estica)       | O elemento parece físico e responde ao toque?              |
+| 2   | Anticipation (antecipação)                 | A pessoa sabe o que vai acontecer antes de agir?           |
+| 3   | Staging (encenação e foco)                 | Para onde o olho vai primeiro?                             |
+| 4   | Pose to pose (pose a pose)                 | Os estados inicial e final estão bem definidos?            |
+| 5   | Follow through (continuidade)              | As partes relacionadas chegam em ordem e com hierarquia?   |
+| 6   | Slow in & slow out (acelera e desacelera)  | A curva de easing é natural e responsiva?                  |
+| 7   | Moving in arcs (movimento em arco)         | O caminho do movimento parece orgânico e tem origem clara? |
+| 8   | Secondary action (ação secundária)         | Há um detalhe que reforça a ação principal sem competir?   |
+| 9   | Snappy timing (tempo curto)                | A duração é a menor possível sem ficar abrupta?            |
+| 10  | Exaggerated feedback (exagero no feedback) | O resultado da ação é impossível de não perceber?          |
+| 11  | Solid drawing in 3D (volume em 3D)         | Luz, sombra, profundidade e perspectiva são coerentes?     |
+| 12  | Overall appeal (apelo visual)              | O conjunto tem personalidade e consistência?               |
+| 13  | Fitts's law (lei de Fitts)                 | O alvo está perto e grande o bastante?                     |
+| 14  | Bigger hit areas (área de clique maior)    | A área clicável é maior que o ícone visível?               |
+| 15  | Hick's law (lei de Hick)                   | Há opções demais para decidir rápido?                      |
+| 16  | Miller's law (lei de Miller)               | A informação está agrupada em blocos que cabem na memória? |
+| 17  | Doherty threshold (limite de Doherty)      | O sistema responde em menos de 400 ms?                     |
+| 18  | Postel's law (lei de Postel)               | A entrada aceita as variações que as pessoas digitam?      |
+| 19  | Jakob's law (lei de Jakob)                 | Funciona como os sites que a pessoa já conhece?            |
+| 20  | Frequency of use (frequência de uso)       | Quantas vezes por dia a pessoa vê essa animação?           |
 
-## 1. Squash & stretch
+## 1. Squash & stretch (comprime e estica)
 
 **O que é.** Deformar um objeto ao bater, apertar ou acelerar comunica peso, massa e flexibilidade. Na Disney, o volume se mantém: o que estica afina, o que achata alarga.
 
@@ -37,11 +37,24 @@ Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Joh
 
 **Em slides.** Raramente se aplica. No máximo, um ícone ou número que pulsa uma vez para marcar o dado principal.
 
-**Valores de partida.** `transform: scale(0.97)` no `:active`, 100 a 160 ms. Deformações não uniformes (só no eixo X ou Y) ficam entre 2% e 5%.
+**Valores de partida.** `transform: scale(0.97)` a `scale(0.98)` no `:active`, 100 a 160 ms. Deformações não uniformes (só no eixo X ou Y) ficam entre 2% e 5%.
+
+```css
+:root {
+  --duration-press: 120ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+.button {
+  transition: transform var(--duration-press) var(--ease-out);
+}
+.button:active {
+  transform: scale(0.97);
+}
+```
 
 **Erro comum.** Bounce elástico em tudo (`cubic-bezier` com overshoot grande). Em UI, o exagero cansa e parece amador.
 
-## 2. Anticipation (wind-up)
+## 2. Anticipation (antecipação)
 
 **O que é.** Um pequeno movimento preparatório avisa o que vem a seguir, como o personagem que recua antes de pular.
 
@@ -49,23 +62,52 @@ Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Joh
 
 **Em slides.** Avisar o que vem: uma agenda no início, um título que anuncia a conclusão do slide ("Enterprise puxou o crescimento") antes do gráfico.
 
-**Valores de partida.** Hover em 100 a 150 ms. Tooltips e previews com atraso inicial (cerca de 300 a 500 ms) para não dispararem quando o cursor só passa por cima. Depois que um tooltip abre, os vizinhos abrem na hora.
+**Valores de partida.** Hover em 100 a 150 ms. Tooltips e previews com atraso inicial de cerca de 400 ms (300 a 500) para não dispararem quando o cursor só passa por cima, e sem atraso para fechar. Comportamento de grupo: depois que um tooltip abre, os vizinhos (os da mesma toolbar) abrem na hora, sem o atraso, até a pessoa sair do grupo. Foco por teclado sempre visível, com contorno de pelo menos 2 px.
+
+```css
+.tooltip {
+  opacity: 0;
+  transition: opacity 150ms var(--ease-out); /* closing: no delay */
+}
+.has-tooltip:is(:hover, :focus-visible) .tooltip {
+  opacity: 1;
+  transition-delay: 400ms; /* opening: wait for intent */
+}
+/* group: set by JS while any tooltip in the toolbar is open */
+.toolbar[data-tooltip-open] .has-tooltip:hover .tooltip {
+  transition-delay: 0ms;
+}
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+```
 
 **Erro comum.** Não ter `:focus-visible`. Quem navega por teclado não recebe nenhuma antecipação.
 
-## 3. Staging (focar a atenção)
+## 3. Staging (encenação e foco)
 
 **O que é.** Apresentar uma ideia de cada vez, de forma que ela seja inequívoca. O movimento é o estímulo visual mais forte que existe, então ele decide para onde o olho vai.
 
-**Em sites.** Só uma coisa se move de cada vez. A ação principal da tela é a mais visível. Animações de entrada em massa (todos os blocos do hero quicando) dispersam a atenção e atrasam a leitura.
+**Em sites.** Numa mesma view, só um elemento se move de cada vez; o resto espera ou já está no lugar. A ação principal da tela é a mais visível. Animações de entrada em massa (todos os blocos do hero quicando) dispersam a atenção e atrasam a leitura.
 
 **Em slides.** Uma ideia por slide. Revelar os itens por clique quando a fala acompanha, destacar o dado principal do gráfico (cor de destaque só nele, o resto em cinza) e usar o título como a conclusão.
 
-**Valores de partida.** No máximo um elemento chamando atenção por vez. Escalonamento (stagger) entre itens de 30 a 50 ms, com o total abaixo de cerca de 300 ms.
+**Valores de partida.** No máximo um elemento em movimento por vez. Escalonamento (stagger) de 30 a 50 ms por item, no máximo 6 a 8 itens animados (o resto aparece junto), total até cerca de 300 ms. Para dar foco sem mover nada, escureça o secundário: fundo de modal com 30 a 50% de preto, dados secundários de um gráfico com opacity de 0.3 a 0.5.
+
+```css
+.backdrop {
+  background: rgb(0 0 0 / 0.4);
+  transition: opacity 200ms var(--ease-out);
+}
+.chart .bar:not(.is-highlight) {
+  opacity: 0.35; /* dim secondary data, keep the highlight */
+}
+```
 
 **Erro comum.** Animar tudo na carga da página. Se tudo se mexe, nada se destaca.
 
-## 4. Pose to pose
+## 4. Pose to pose (pose a pose)
 
 **O que é.** Definir as poses-chave e deixar o intervalo ser preenchido, em vez de animar quadro a quadro.
 
@@ -73,11 +115,67 @@ Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Joh
 
 **Em slides.** Transições "morph" ou "magic move" entre dois slides com o mesmo objeto em posições diferentes mostram a mudança de estado, como um número antes e depois.
 
-**Valores de partida.** Duas a três poses por transição. Se precisar de mais, provavelmente é ilustração, não UI.
+**Valores de partida.** Duas a três poses por transição. Se precisar de mais, provavelmente é ilustração, não UI. Entrada com escala de 0.95 a 1 e deslocamento de 6 a 12 px (até 24 px em painéis grandes).
+
+**Morph de botão para carregando.** O rótulo e o spinner ocupam a mesma célula do grid, então o botão mantém a largura e nada ao redor pula:
+
+```css
+.btn { display: inline-grid; }
+.btn > * {
+  grid-area: 1 / 1;
+  place-self: center;
+  transition: opacity 150ms var(--ease-out);
+}
+.btn-spinner { opacity: 0; }
+.btn[aria-busy="true"] .btn-label { opacity: 0; }
+.btn[aria-busy="true"] .btn-spinner { opacity: 1; }
+```
+
+**Mudança de layout.** Para animar um elemento que muda de lugar ou de tamanho sem animar `width`, `height` ou `top`, use a View Transitions API (`document.startViewTransition`), que captura o antes e o depois e anima entre eles, ou a técnica FLIP (First, Last, Invert, Play), que mede as duas posições e anima só `transform`:
+
+```js
+function updateView(changeDom) {
+  if (!document.startViewTransition) return changeDom(); // fallback: no animation
+  document.startViewTransition(changeDom);
+}
+
+// FLIP
+const first = el.getBoundingClientRect();
+moveElement(el); // the layout change
+const last = el.getBoundingClientRect();
+el.animate(
+  [{ transform: `translate(${first.left - last.left}px, ${first.top - last.top}px)` }, { transform: "none" }],
+  { duration: 250, easing: "cubic-bezier(0.2, 0, 0, 1)" },
+);
+```
+
+**Desfoque na troca.** Quando um texto, número ou ícone troca de conteúdo (contador, preço por período, "Copiar" que vira "Copiado"), a troca seca parece um salto e o crossfade comum mostra os dois conteúdos sobrepostos. O conteúdo que sai some com opacity e desfoque de 2 a 6 px; o novo entra fazendo o inverso, em cerca de 150 a 200 ms. Nunca em ação disparada pelo teclado ou repetida dezenas de vezes; com `prefers-reduced-motion`, só opacity; e, como `filter` custa mais que `transform` e `opacity`, só em elementos pequenos.
+
+```css
+.swap {
+  transition: opacity 0.2s var(--ease-out), filter 0.2s var(--ease-out);
+}
+.swap.is-leaving { opacity: 0; filter: blur(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .swap { transition: opacity 0.15s; }
+  .swap.is-leaving { filter: none; }
+}
+```
+
+```js
+function swapText(el, text) {
+  el.classList.add("is-leaving");
+  setTimeout(() => {
+    el.textContent = text;
+    el.classList.remove("is-leaving");
+  }, 200);
+}
+```
 
 **Erro comum.** Estados intermediários sem sentido, como `scale(0) rotate(-180deg)`, onde o objeto passa por poses que não existem na interface.
 
-## 5. Follow through & overlapping action
+## 5. Follow through & overlapping action (continuidade)
 
 **O que é.** Partes diferentes de um objeto param em tempos diferentes. O cabelo continua se movendo depois que o personagem para.
 
@@ -85,11 +183,27 @@ Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Joh
 
 **Em slides.** Num slide com título e gráfico, o título aparece primeiro e o gráfico em seguida, sem que cada barra tenha a própria animação longa.
 
-**Valores de partida.** Atraso de 30 a 80 ms entre partes relacionadas. O conjunto continua cabendo no orçamento de duração do princípio 9.
+**Valores de partida.** Atraso de 30 a 50 ms por item, no máximo 6 a 8 itens animados (o resto aparece junto), total até cerca de 300 ms. O conjunto continua cabendo no orçamento de duração do princípio 9.
 
-**Erro comum.** Escalonamento longo (0,3 s ou mais por item), em que a pessoa espera a lista inteira terminar de entrar para ler.
+```html
+<li style="--i: 0">...</li>
+<li style="--i: 1">...</li>
+```
 
-## 6. Slow in & slow out (easing)
+```css
+.list > li {
+  animation: enter 200ms var(--ease-out) both;
+  /* cap: from the 8th item on, everything appears together */
+  animation-delay: calc(min(var(--i), 7) * 40ms);
+}
+@keyframes enter {
+  from { opacity: 0; transform: translateY(8px); }
+}
+```
+
+**Erro comum.** Escalonamento longo (100 ms ou mais por item) ou aplicado a todos os itens de uma lista grande, em que a pessoa espera a lista inteira terminar de entrar para ler.
+
+## 6. Slow in & slow out (acelera e desacelera)
 
 **O que é.** Objetos reais aceleram e desaceleram. Movimento linear parece mecânico.
 
@@ -112,9 +226,11 @@ Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Joh
 }
 ```
 
+O CSS tem a função `linear()`, que aproxima curvas de mola (spring) com vários pontos, como `linear(0, 0.55 15%, 0.85 35%, 0.97 60%, 1)`. Ela serve para desacelerações mais naturais, mas evite molas com overshoot (passar do alvo e voltar) em UI: o efeito elástico cansa. Os três tokens acima continuam sendo o padrão.
+
 **Erro comum.** Ease-in em entradas. Um dropdown de 300 ms com ease-in parece mais lento que um de 300 ms com ease-out, porque nos primeiros quadros quase nada acontece.
 
-## 7. Moving in arcs
+## 7. Moving in arcs (movimento em arco)
 
 **O que é.** Movimentos naturais seguem arcos, não linhas retas.
 
@@ -122,11 +238,32 @@ Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Joh
 
 **Em slides.** Raro. Útil para mostrar fluxo (um item que se move de uma etapa para outra num diagrama).
 
-**Valores de partida.** Só em movimentos com distância perceptível (mais de cerca de 100 px). Em movimentos curtos, o arco é imperceptível e não vale o código.
+**Valores de partida.** Só em movimentos com distância perceptível (mais de cerca de 100 px). Em movimentos curtos, o arco é imperceptível e não vale o código. Na UI do dia a dia, o que importa é a coerência de direção, como num drawer que entra e sai pelo mesmo lado:
+
+```css
+.drawer {
+  transform: translateX(100%); /* closed: off-screen, right side */
+  transition: transform 240ms var(--ease-in); /* leaving, to the right */
+}
+.drawer.is-open {
+  transform: none;
+  transition: transform 300ms var(--ease-out); /* entering, from the right */
+}
+```
+
+Arco de verdade, só em movimento longo (item que voa até o carrinho):
+
+```css
+.fly-to-cart {
+  offset-path: path("M 0 0 Q 150 -120 300 0");
+  animation: fly 400ms var(--ease-in-out) forwards;
+}
+@keyframes fly { to { offset-distance: 100%; } }
+```
 
 **Erro comum.** Elementos que surgem de direções aleatórias, sem relação com o lugar de onde vieram ou para onde vão.
 
-## 8. Secondary action
+## 8. Secondary action (ação secundária)
 
 **O que é.** Uma ação secundária que reforça a principal sem competir com ela, como o personagem que assobia enquanto anda.
 
@@ -134,11 +271,24 @@ Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Joh
 
 **Em slides.** Um ícone pequeno ao lado do número principal, um sublinhado que se desenha sob a palavra-chave.
 
-**Valores de partida.** Começa junto ou logo depois da ação principal e é mais curta e mais sutil que ela.
+**Valores de partida.** Começa logo depois da ação principal ou se sobrepõe ao final dela, e dura no máximo cerca de 60 a 70% da ação principal (ação de 200 ms, efeito secundário de até 120 a 140 ms). Estados de confirmação, como o check de "copiado", ficam visíveis por cerca de 1,5 a 2 s e voltam ao normal.
+
+```js
+copyButton.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(code.textContent);
+  copyButton.dataset.state = "copied"; // CSS swaps the copy icon for a check
+  copyButton.setAttribute("aria-label", "Copied");
+  clearTimeout(copyButton.resetTimer);
+  copyButton.resetTimer = setTimeout(() => {
+    copyButton.dataset.state = "idle";
+    copyButton.setAttribute("aria-label", "Copy");
+  }, 1800);
+});
+```
 
 **Erro comum.** A ação secundária ficar maior que a principal (confete toda vez que algo é salvo).
 
-## 9. Snappy timing
+## 9. Snappy timing (tempo curto)
 
 **O que é.** O número de quadros define a velocidade, e a velocidade define a personalidade. Em interfaces, rápido significa responsivo.
 
@@ -155,11 +305,11 @@ Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Joh
 
 Fora de sites de marketing, UI fica abaixo de 300 ms.
 
-**Em slides.** Transições entre slides de 200 a 400 ms. Revelação de itens de 150 a 300 ms. A plateia espera a animação terminar para olhar para quem fala, então cada segundo de animação é um segundo de atenção perdida.
+**Em slides.** Transições entre slides de 200 a 300 ms. Revelação de itens de 150 a 300 ms. A plateia espera a animação terminar para olhar para quem fala, então cada segundo de animação é um segundo de atenção perdida.
 
 **Erro comum.** Durações de 600 ms a 1,5 s "para ficar suave". Ficam lentas, não suaves.
 
-## 10. Exaggerated feedback
+## 10. Exaggerated feedback (exagero no feedback)
 
 **O que é.** Exagerar um pouco o movimento para que a ação fique clara. Na UI, o exagero está no feedback: o resultado de cada ação precisa ser impossível de não perceber.
 
@@ -167,11 +317,34 @@ Fora de sites de marketing, UI fica abaixo de 300 ms.
 
 **Em slides.** Exagero de contraste, não de movimento: o número principal grande, a palavra-chave em cor de destaque.
 
-**Valores de partida.** O feedback aparece em até 100 ms depois da ação. Tremor de erro com deslocamento de 4 a 8 px, uma vez.
+**Valores de partida.** O feedback aparece em até 100 ms depois da ação. Tremor de erro com deslocamento de 4 a 8 px, uma vez, em cerca de 300 ms.
+
+```css
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+.field.is-invalid { animation: shake 300ms var(--ease-out) 1; }
+@media (prefers-reduced-motion: reduce) {
+  .field.is-invalid { animation: none; }
+}
+```
+
+**Acessibilidade do feedback.** O campo inválido recebe `aria-invalid="true"` e aponta para o texto do erro com `aria-describedby`, para que o leitor de tela leia o erro junto do campo. Mensagens de sucesso vão numa região `role="status"` (equivale a `aria-live="polite"`: é lida sem interromper). Erros que bloqueiam a tarefa usam `role="alert"`, lido na hora. A região precisa existir na página antes de o texto mudar.
+
+```html
+<label for="email">Email</label>
+<input id="email" type="email" aria-invalid="true" aria-describedby="email-error" />
+<p id="email-error">Enter an email like name@example.com.</p>
+
+<div role="status">Changes saved.</div>
+<div role="alert">Payment failed. Check the card number.</div>
+```
 
 **Erro comum.** Confundir exagero com efeito chamativo. O exagero que distrai irrita; uma boa animação costuma passar despercebida.
 
-## 11. Solid drawing in 3D
+## 11. Solid drawing in 3D (volume em 3D)
 
 **O que é.** Desenhar com volume, peso e perspectiva consistentes.
 
@@ -189,19 +362,47 @@ Fora de sites de marketing, UI fica abaixo de 300 ms.
 }
 ```
 
+Se a interface usar 3D: `perspective` de 800 a 1200 px no elemento pai e rotações pequenas, de no máximo cerca de 5 a 10 graus.
+
+```css
+.card-stage { perspective: 1000px; }
+.card { transition: transform 200ms var(--ease-out); }
+.card:hover { transform: rotateY(6deg); }
+```
+
+A elevação no modo escuro (superfícies mais claras no lugar de sombras) está na skill `ui-design-principles`.
+
 **Erro comum.** Sombras com direções diferentes na mesma tela, o que faz a interface parecer quebrada.
 
-## 12. Overall appeal
+## 12. Overall appeal (apelo visual)
 
 **O que é.** Personalidade e carisma. Não tem fórmula: vem da consistência dos outros onze princípios e de testar com pessoas.
 
 **Em sites.** Um sistema de movimento único (as mesmas curvas e durações em tokens), coerente com o tom da marca. Um banco é sóbrio; um app para crianças pode ter mais elasticidade.
 
+**Personalidade.** Escolha uma vez o caráter do movimento, de acordo com a marca, e aplique em tudo:
+
+- **Calmo:** durações no alto da faixa, só fade e deslocamentos curtos.
+- **Preciso:** durações curtas, ease-out firme, sem overshoot.
+- **Lúdico:** pode ter uma leve elasticidade em momentos raros (conclusão, onboarding), nunca em controles usados o tempo todo.
+
+```css
+:root {
+  /* motion character: precise */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+}
+```
+
 **Em slides.** No máximo um ou dois tipos de transição no deck inteiro e o mesmo estilo de revelação em todos os slides.
+
+O apelo visual estático (direção visual, cor, tipografia) está na skill `ui-design-principles`.
 
 **Erro comum.** Cada componente com a própria curva e duração, porque cada pessoa escolheu a sua.
 
-## 13. Fitts's law
+## 13. Fitts's law (lei de Fitts)
 
 **O que é.** O tempo para atingir um alvo depende da distância até ele e do tamanho dele. Alvos grandes e próximos são mais rápidos e geram menos erros.
 
@@ -210,14 +411,21 @@ Fora de sites de marketing, UI fica abaixo de 300 ms.
 - A ação seguinte fica perto da anterior: o botão de enviar logo abaixo do último campo, não no topo do formulário.
 - Ícone mais rótulo forma um alvo maior que só o ícone, e a área inteira deve ser clicável.
 - Com mouse, as bordas da tela funcionam como paredes (alvos infinitos em um eixo). No toque isso não vale.
-- Não amontoe alvos: espaço entre eles evita toques errados.
+- Não amontoe alvos: deixe pelo menos 8 px entre alvos vizinhos. Pela exceção de espaçamento da WCAG 2.5.8, um alvo menor que 24 px passa se um círculo de 24 px de diâmetro centrado nele não cruzar outro alvo nem o círculo de outro alvo pequeno.
 - Ações destrutivas ficam longe das frequentes e com estilo diferente, de preferência com confirmação ou desfazer.
+
+```css
+.toolbar { display: flex; gap: 8px; }
+.toolbar button { min-inline-size: 24px; min-block-size: 24px; }
+.form-actions { display: flex; gap: 8px; }
+.form-actions .danger { margin-inline-end: auto; } /* destructive action away from submit */
+```
 
 **Em slides.** Os controles de navegação de um deck em HTML (anterior, próximo) precisam ser grandes ou ocupar as laterais da tela. Também é bom aceitar teclado (setas, espaço, Page Up e Page Down, que os passadores de slide usam).
 
 **Erro comum.** Botões pequenos com texto de 11 px, e o botão de excluir colado no de salvar.
 
-## 14. Bigger hit areas
+## 14. Bigger hit areas (área de clique maior)
 
 **O que é.** A área clicável pode e deve ser maior que o elemento visível.
 
@@ -250,7 +458,7 @@ Uma área estendida invisível ainda faz a pessoa mirar na borda visível. Quand
 
 **Erro comum.** Ícones de 16 a 18 px clicáveis só no glifo.
 
-## 15. Hick's law
+## 15. Hick's law (lei de Hick)
 
 **O que é.** O tempo de decisão cresce com o número e a complexidade das opções (Hick e Hyman, 1952).
 
@@ -262,7 +470,7 @@ Uma área estendida invisível ainda faz a pessoa mirar na borda visível. Quand
 
 **Erro comum.** Esconder opções importantes para "limpar" a tela, o que troca tempo de decisão por tempo de procura.
 
-## 16. Miller's law
+## 16. Miller's law (lei de Miller)
 
 **O que é.** A memória de trabalho guarda poucos itens por vez. Miller (1956) falou em 7 mais ou menos 2; pesquisas posteriores (Cowan, 2001) indicam cerca de 4 blocos (chunks).
 
@@ -272,7 +480,7 @@ Uma área estendida invisível ainda faz a pessoa mirar na borda visível. Quand
 
 **Erro comum.** Parágrafo único com dez instruções em sequência, ou um código de 16 caracteres sem separação.
 
-## 17. Doherty threshold
+## 17. Doherty threshold (limite de Doherty)
 
 **O que é.** A produtividade dispara quando sistema e pessoa interagem num ritmo (abaixo de 400 ms) em que nenhum espera pelo outro (Doherty e Thadani, IBM, 1982).
 
@@ -282,14 +490,50 @@ Uma área estendida invisível ainda faz a pessoa mirar na borda visível. Quand
 
 - Feedback de que a ação foi recebida em até 100 ms (estado pressionado, botão desabilitado com "Enviando...").
 - Se a resposta passar de cerca de 400 ms, mostre progresso: spinner para esperas curtas, skeleton para conteúdo que está carregando e barra de progresso com tempo estimado para esperas longas.
+- Não mostre o spinner antes de cerca de 300 ms (resposta rápida não pisca na tela) e, se ele aparecer, mantenha-o por pelo menos cerca de 500 ms.
+- Durante a requisição, o botão fica desabilitado e com `aria-busy="true"`.
 - UI otimista: mostre o resultado na hora e reverta se o servidor falhar.
 - Animações rápidas ajudam a percepção de desempenho; animações lentas fazem tudo parecer lento.
+
+```js
+async function submit(button, request) {
+  button.disabled = true;
+  button.setAttribute("aria-busy", "true");
+  let shownAt = 0;
+  const timer = setTimeout(() => { button.classList.add("is-loading"); shownAt = Date.now(); }, 300);
+  try {
+    return await request();
+  } finally {
+    clearTimeout(timer);
+    if (shownAt) await new Promise((r) => setTimeout(r, 500 - (Date.now() - shownAt)));
+    button.classList.remove("is-loading");
+    button.disabled = false;
+    button.removeAttribute("aria-busy");
+  }
+}
+```
+
+```js
+// Optimistic UI: update now, revert on error
+async function toggleLike(post) {
+  const previous = post.liked;
+  post.liked = !previous;
+  render(post);
+  try {
+    await api.setLike(post.id, post.liked);
+  } catch {
+    post.liked = previous;
+    render(post);
+    showError("Could not save your like. Try again.");
+  }
+}
+```
 
 **Em slides.** A fala não espera a animação. Se uma revelação demora mais que cerca de 400 ms, quem apresenta fica parado esperando.
 
 **Erro comum.** Botão de enviar que não muda nada por 2 segundos, fazendo a pessoa clicar de novo.
 
-## 18. Postel's law
+## 18. Postel's law (lei de Postel)
 
 **O que é.** "Seja liberal no que aceita e conservador no que envia" (Jon Postel, TCP). Também chamado de princípio da robustez.
 
@@ -300,11 +544,24 @@ const digitsOnly = (value) => value.replace(/\D/g, "");
 const phone = digitsOnly(input.value); // "(81) 99999-0000" -> "81999990000"
 ```
 
+| Campo      | `type`  | `inputmode`    | `autocomplete`                                                            |
+| ---------- | ------- | -------------- | ------------------------------------------------------------------------- |
+| E-mail     | `email` | (já implícito) | `email`                                                                   |
+| Telefone   | `tel`   | (já implícito) | `tel`                                                                     |
+| CEP        | `text`  | `numeric`      | `postal-code`                                                             |
+| CPF        | `text`  | `numeric`      | sem token padrão (omita)                                                  |
+| Cartão     | `text`  | `numeric`      | `cc-number` (e `cc-name`, `cc-exp`, `cc-csc`)                             |
+| Código OTP | `text`  | `numeric`      | `one-time-code`                                                           |
+| Nome       | `text`  | -              | `name` (ou `given-name` e `family-name`)                                  |
+| Endereço   | `text`  | -              | `street-address` (ou `address-line1`, `address-level2`, `address-level1`) |
+
+Não use `type="number"` em CEP, CPF, cartão ou código: ele descarta zeros à esquerda e mostra setas de incremento.
+
 **Em slides.** Aceite os comandos que os passadores enviam (setas, espaço, Page Up e Page Down, clique) e funcione bem em telas de tamanhos diferentes.
 
 **Erro comum.** `pattern="\d{11}"` com mensagem "somente números", rejeitando o que a pessoa digitou de forma perfeitamente compreensível.
 
-## 19. Jakob's law
+## 19. Jakob's law (lei de Jakob)
 
 **O que é.** As pessoas passam a maior parte do tempo em outros sites e esperam que o seu funcione como eles (Jakob Nielsen).
 
@@ -314,7 +571,7 @@ const phone = digitsOnly(input.value); // "(81) 99999-0000" -> "81999990000"
 
 **Erro comum.** Inventar navegação "criativa" (carrinho à esquerda, busca escondida no menu hambúrguer no desktop).
 
-## 20. Frequency of use
+## 20. Frequency of use (frequência de uso)
 
 **O que é.** Quanto mais vezes alguém vê uma animação, menos ela deve animar. O encanto some com a repetição e a demora fica.
 
@@ -362,4 +619,5 @@ const phone = digitsOnly(input.value); // "(81) 99999-0000" -> "81999990000"
 - Emil Kowalski: [You Don't Need Animations](https://emilkowal.ski/ui/you-dont-need-animations)
 - web.dev: [How to create high-performance CSS animations](https://web.dev/articles/animations-guide), [Animations and performance](https://web.dev/articles/animations-and-performance)
 - Cowan, N. (2001). [The magical number 4 in short-term memory](https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/)
-- MDN: [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion)
+- MDN: [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion), [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API), [linear() easing function](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear), [offset-path](https://developer.mozilla.org/en-US/docs/Web/CSS/offset-path), [aria-live](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-live), [HTML autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete)
+- Paul Lewis: [FLIP Your Animations](https://aerotwist.com/blog/flip-your-animations/)
