@@ -78,6 +78,7 @@ Os agents combinam múltiplas skills para tarefas complexas. Cada um tem seu pr�
 - [`code-reviewer`](agents/code-reviewer/README.md) - Revisão completa: qualidade + segurança
 - [`test-generator`](agents/test-generator/README.md) - Geração de suite de testes para um módulo
 - [`doc-writer`](agents/doc-writer/README.md) - Geração de documentação técnica
+- [`frontend-builder`](agents/frontend-builder/README.md) - Construção de páginas e componentes de frontend com lint automático, revisão e teste no navegador
 
 ## Preferências
 
