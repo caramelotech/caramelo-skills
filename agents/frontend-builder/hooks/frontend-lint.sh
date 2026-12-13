@@ -53,6 +53,8 @@ if [ -n "$eslint_bin" ] && { [ -n "$eslint_cfg" ] || grep -q '"eslintConfig"' pa
     # ESLint 8 reports ignored files as a warning, which is not a real problem.
     echo "$out" | grep -q "File ignored because" && code=0
   fi
+  # Exit 2 means ESLint could not run (bad or missing config): warn the user, but do not send the agent to fix the config.
+  [ $code -eq 2 ] && { echo "ESLint could not run for $file:" >&2; echo "$out" | tail -20 >&2; exit 1; }
   [ $code -eq 0 ] || { echo "ESLint failed for $file (fix these before continuing):" >&2; echo "$out" | tail -40 >&2; exit 2; }
 elif grep -q '"lint"' package.json; then
   # Block only when the errors mention the edited file, so old errors elsewhere do not stall the agent.
