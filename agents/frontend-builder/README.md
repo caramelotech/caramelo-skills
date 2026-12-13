@@ -2,7 +2,7 @@
 
 **Tipo:** autônomo  
 **Skills utilizadas:** `skills/design/skills/ui-design-principles/SKILL.md`, `skills/design/skills/ux-motion-principles/SKILL.md`, `skills/development/skills/code-review/SKILL.md`  
-**Ferramentas necessárias:** Claude Code (subagents com hooks no frontmatter), Node.js, Python 3 (só para ler a entrada do hook), ESLint do próprio projeto; opcionalmente um navegador automatizado (Playwright ou `agent-browser`)
+**Ferramentas necessárias:** Claude Code (subagents com hooks no frontmatter), Node.js, ESLint do próprio projeto; opcionalmente um navegador automatizado (Playwright ou `agent-browser`)
 
 ## Objetivo
 
