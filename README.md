@@ -15,6 +15,7 @@ O repositório tem quatro áreas principais: `skills/` (skills agrupadas por cat
 | [`devops`](skills/devops)           | Infraestrutura e containerização                                            |
 | [`design`](skills/design)           | Design systems, UX e animação, design de interface e paletas de cores        |
 | [`study`](skills/study)             | Estudos e produtividade: notas de aula para revisão                         |
+| [`go`](skills/go)                   | Go (Golang): fundamentos da linguagem e arquitetura de backend, frameworks web, APIs, sistemas distribuídos, containers, segurança e upgrades |
 | [`career`](skills/career)           | Carreira: cartas, textos de candidatura e entrevistas                       |
 
 ## Como instalar
@@ -51,6 +52,7 @@ O repositório tem quatro áreas principais: `skills/` (skills agrupadas por cat
    /plugin install devops@caramelo-skills
    /plugin install design@caramelo-skills
    /plugin install study@caramelo-skills
+   /plugin install go@caramelo-skills
    /plugin install career@caramelo-skills
    ```
 

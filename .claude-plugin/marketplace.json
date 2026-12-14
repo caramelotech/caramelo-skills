@@ -4,8 +4,8 @@
     "name": "Caramelo Tech",
     "url": "https://github.com/caramelotech/caramelo-skills"
   },
-  "description": "Skills reutilizáveis para desenvolvimento de software, organizadas por categoria: desenvolvimento, escrita, devops, design, estudos e carreira",
-  "version": "2.0.0",
+  "description": "Skills reutilizáveis para desenvolvimento de software, organizadas por categoria: desenvolvimento, escrita, devops, design, estudos, Go e carreira",
+  "version": "2.1.0",
   "plugins": [
     {
       "name": "development",
@@ -41,6 +41,13 @@
       "description": "Study and productivity skills: lecture notes for review",
       "category": "productivity",
       "tags": ["study", "lecture-notes", "productivity"]
+    },
+    {
+      "name": "go",
+      "source": "./skills/go",
+      "description": "Go (Golang) skills: language fundamentals and backend architecture knowledge bases covering web frameworks, REST, gRPC and GraphQL, microservices, distributed systems, containers, security and upgrades",
+      "category": "developer",
+      "tags": ["go", "golang", "backend", "architecture", "microservices", "distributed-systems"]
     },
     {
       "name": "career",
