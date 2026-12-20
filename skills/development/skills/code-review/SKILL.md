@@ -132,4 +132,5 @@ def save_user(name, email, db):
 - Para diffs grandes, revise por arquivo ou por função
 - Informe o contexto do PR para revisões mais precisas
 - Combine com a skill `owasp-check` para revisões focadas em segurança, ou ative `withOwasp` para rodá-la sempre
+- Combine com a skill `clean-code` para aprofundar manutenibilidade (13 princípios) e com `web-performance` quando a revisão for sobre lentidão
 - Ao final, informe o que foi aplicado (se houve), onde a revisão foi salva (se em arquivo) e, na primeira execução, onde as preferências foram salvas e como mudá-las
