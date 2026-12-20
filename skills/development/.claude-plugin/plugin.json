@@ -1,11 +1,11 @@
 {
   "name": "development",
-  "version": "2.1.0",
-  "description": "Skills de desenvolvimento: qualidade, revisão de código, segurança (OWASP e testes de ataque web), testes, mensagens de commit, collections de API no Bruno, conversão local de documentos para Markdown e construção de produtos do zero",
+  "version": "2.2.0",
+  "description": "Skills de desenvolvimento: qualidade, revisão de código, segurança (OWASP e testes de ataque web), testes, mensagens de commit, collections de API no Bruno, conversão local de documentos para Markdown, performance web do front ao banco, código limpo e construção de produtos do zero",
   "author": {
     "name": "Caramelo Tech",
     "url": "https://github.com/caramelotech"
   },
   "license": "MIT",
-  "keywords": ["code-review", "quality", "refactoring", "commit-plan", "mvp", "product", "testing", "unit-tests", "security", "owasp", "pentest", "web-security", "idor", "xss", "prompt-injection", "bruno", "api", "api-client", "markitdown", "markdown", "document-conversion", "ocr"]
+  "keywords": ["code-review", "quality", "refactoring", "commit-plan", "mvp", "product", "testing", "unit-tests", "security", "owasp", "pentest", "web-security", "idor", "xss", "prompt-injection", "bruno", "api", "api-client", "markitdown", "markdown", "document-conversion", "ocr", "performance", "web-vitals", "caching", "database", "clean-code", "maintainability"]
 }

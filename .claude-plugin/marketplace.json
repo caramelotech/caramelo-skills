@@ -5,14 +5,14 @@
     "url": "https://github.com/caramelotech/caramelo-skills"
   },
   "description": "Skills reutilizáveis para desenvolvimento de software, organizadas por categoria: desenvolvimento, escrita, devops, design, estudos, Go e carreira",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "plugins": [
     {
       "name": "development",
       "source": "./skills/development",
-      "description": "Code quality, review, security (OWASP and web attack checks), testing, commit message, Bruno API collection, local document-to-Markdown conversion and product building skills",
+      "description": "Code quality, review, security (OWASP and web attack checks), testing, commit message, Bruno API collection, local document-to-Markdown conversion, web performance, clean code and product building skills",
       "category": "developer",
-      "tags": ["code-review", "quality", "commit-plan", "testing", "unit-tests", "owasp", "security", "web-security", "bruno", "api", "markitdown", "markdown"]
+      "tags": ["code-review", "quality", "commit-plan", "testing", "unit-tests", "owasp", "security", "web-security", "bruno", "api", "markitdown", "markdown", "performance", "clean-code"]
     },
     {
       "name": "writing",
