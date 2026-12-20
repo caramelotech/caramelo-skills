@@ -5,7 +5,7 @@
     "url": "https://github.com/caramelotech/caramelo-skills"
   },
   "description": "Skills reutilizáveis para desenvolvimento de software, organizadas por categoria: desenvolvimento, escrita, devops, design, estudos, Go e carreira",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "plugins": [
     {
       "name": "development",
@@ -38,9 +38,9 @@
     {
       "name": "study",
       "source": "./skills/study",
-      "description": "Study and productivity skills: lecture notes for review",
+      "description": "Study and productivity skills: lecture notes, learning any topic or skill, and habit programs for focus, memory and mental blocks",
       "category": "productivity",
-      "tags": ["study", "lecture-notes", "productivity"]
+      "tags": ["study", "lecture-notes", "productivity", "learning", "habits"]
     },
     {
       "name": "go",
