@@ -6,6 +6,10 @@ Referência das passadas da skill `ui-design-principles`. Cada seção traz regr
 
 - **Escala:** grade de 4 px com passos de 8 para o layout. Escala sugerida: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128. Tudo sai dela, nada de `margin-top: 13px`.
 - **Agrupamento (Gestalt, proximidade):** o espaço dentro de um grupo é sempre menor que o espaço entre grupos. Referências: entre itens relacionados 4 a 8; dentro de controles 8 a 12; entre grupos 16 a 24; entre seções 32 a 64 em apps e 80 a 128 em landing pages.
+- **Semelhança (Gestalt):** elementos com a mesma aparência (cor, forma, tamanho, peso) são lidos como do mesmo tipo. Todo link tem o mesmo estilo; o que é clicável não se parece com o que não é; um item diferente só quando for de fato diferente.
+- **Região comum (Gestalt):** um fundo, borda ou card em volta de itens os agrupa com mais força que a proximidade. Use quando o espaço sozinho não basta, e sem caixa dentro de caixa.
+- **Continuidade (Gestalt):** o olho segue linhas e alinhamentos. Itens numa mesma linha ou eixo são lidos como sequência (passos de um fluxo, linha do tempo, carrossel com o próximo card cortado na borda indicando que há mais).
+- **Fechamento (Gestalt):** o cérebro completa formas incompletas. Permite ícones e logos com poucos traços, e o card cortado na borda da tela que sugere rolagem; não dependa disso para informação essencial.
 - **Título cola no que introduz:** o espaço abaixo de um título é menor que o espaço acima dele (ex.: 24 acima, 8 abaixo para rótulo de seção).
 - **Ordem de preferência:** padding (dentro do elemento), depois gap (entre irmãos), por último margin.
 - **Densidade:** painéis com padding de ~16, cards de 20 a 24, borda da página de 24 a 32 no desktop e 16 no celular. Linhas de lista e navegação com 32 a 40 de altura (44 em toque).
@@ -22,11 +26,14 @@ Referência das passadas da skill `ui-design-principles`. Cada seção traz regr
 - **Atenuar em vez de aumentar:** para destacar algo, primeiro diminua o contraste, o peso ou o tamanho do que compete com ele.
 - **Poucos tamanhos:** no máximo 3 tamanhos de fonte por bloco e 2 elementos grandes por tela; o mais importante é o maior.
 - **Valor e saturação antes de matiz:** o que importa recebe contraste e saturação; o resto fica em neutros. Vermelho só para erro e ação destrutiva.
+- **Efeito Von Restorff (isolamento):** o item que difere dos demais é o lembrado e o clicado. Reserve a diferença para uma coisa só (o plano recomendado, a ação primária, o dado que prova o título). Se tudo se destaca, nada se destaca; e não dependa só de cor (daltonismo e WCAG 1.4.1): some forma, posição ou rótulo.
+- **Lei de Weber (diferença perceptível):** uma diferença só é notada se for proporcional ao todo. Níveis de hierarquia precisam de saltos claros (escala de tipo com razão de 1.2 a 1.333 entre passos; 14 e 15 px não são dois níveis). No sentido inverso, em redesenhos de produto usado todo dia, mude aos poucos para não quebrar o hábito (veja lei de Jakob em `ux-motion-principles`).
+- **Estética-usabilidade:** interfaces bonitas são percebidas como mais fáceis de usar e as pessoas toleram melhor pequenos problemas nelas (Kurosu e Kashimura, 1995). Por isso acabamento importa; mas ele também mascara problemas em testes de usabilidade: observe o que a pessoa faz, não só o que ela diz.
 - **Teste do desfoque:** borre a tela (5, 10 e 20 px) ou aperte os olhos. Os grupos e o ponto focal devem continuar claros. Faça com conteúdo real.
 
 **Sinal de problema:** vários `bg-primary` lado a lado, tudo em negrito, ícones coloridos em toda linha, vermelho como decoração.
 
-**Fontes:** NN/g, Visual Hierarchy in UX (nngroup.com/articles/visual-hierarchy-ux-definition/); Refactoring UI (Wathan e Schoger).
+**Fontes:** NN/g, Visual Hierarchy in UX (nngroup.com/articles/visual-hierarchy-ux-definition/); NN/g, The Aesthetic-Usability Effect (nngroup.com/articles/aesthetic-usability-effect/); Laws of UX, Von Restorff Effect, Aesthetic-Usability Effect, Law of Similarity, Law of Common Region (lawsofux.com); Refactoring UI (Wathan e Schoger).
 
 ## 3. Cor
 

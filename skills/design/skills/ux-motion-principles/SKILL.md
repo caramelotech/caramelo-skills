@@ -1,7 +1,7 @@
 ---
 name: ux-motion-principles
 description: >-
-  Use quando for pedido para melhorar a usabilidade, a experiência, as animações, as transições ou o "feel" de um site, página, componente de interface ou apresentação de slides (HTML, Reveal.js, Marp, PowerPoint, Keynote, Google Slides), ou para revisar se uma interface ou um deck está agradável, rápido e fácil de usar. Também quando aparecerem animações lentas, exageradas ou que distraem, botões pequenos ou difíceis de clicar, menus e planos com opções demais, formulários que rejeitam o que a pessoa digita, falta de feedback ao clicar ou ao carregar, ou slides sobrecarregados. Serve ainda de checklist de movimento e interação ao criar um design novo. Cobre os 12 princípios de animação da Disney aplicados a UI, as leis de Fitts, Hick, Miller, Doherty, Postel e Jakob, área de toque, frequência de uso, orçamento de movimento, movimento reduzido e desempenho. Para layout, cor, tipografia, espaçamento e acabamento visual, use a skill `ui-design-principles`.
+  Use quando for pedido para melhorar a usabilidade, a experiência, as animações, as transições ou o "feel" de um site, página, componente de interface ou apresentação de slides (HTML, Reveal.js, Marp, PowerPoint, Keynote, Google Slides), ou para revisar se uma interface ou um deck está agradável, rápido e fácil de usar. Também quando aparecerem animações lentas, exageradas ou que distraem, botões pequenos ou difíceis de clicar, menus e planos com opções demais, formulários que rejeitam o que a pessoa digita, falta de feedback ao clicar ou ao carregar, ou slides sobrecarregados. Cobre os 12 princípios de animação da Disney aplicados a UI, origem do toque, efeito elástico, movimento interrompível, leis de UX (Fitts, Hick, Miller, Doherty, Postel, Jakob, Tesler, pico e fim, posição serial, gradiente de meta, Pareto, Occam), orçamento de movimento e movimento reduzido. Para layout, cor, tipografia, espaçamento e acabamento visual, use a skill `ui-design-principles`.
 allowed-tools:
   - Read(~/.claude/plugins/**/caramelo-skills/**)
   - AskUserQuestion
@@ -9,7 +9,7 @@ allowed-tools:
 
 # Princípios de UX e animação
 
-Audita e melhora sites e slides passando pelos 20 princípios abaixo, um a um, e entrega o arquivo melhorado e um relatório com uma linha por item. Ao criar um design novo, use as mesmas tabelas como checklist desde o início. A ideia central: **movimento e layout existem para a tarefa da pessoa**. Na dúvida, menos movimento e mais rápido.
+Audita e melhora sites e slides passando pelos 29 princípios abaixo, um a um, e entrega o arquivo melhorado e um relatório com uma linha por item. Ao criar um design novo, use as mesmas tabelas como checklist desde o início. A ideia central: **movimento e layout existem para a tarefa da pessoa**. Na dúvida, menos movimento e mais rápido.
 
 A referência completa de cada princípio (o que é, como aplicar em site e em slides, valores, erros comuns e fontes) está em `references/principles.md`, relativo à pasta desta skill. Consulte a seção do princípio quando precisar de detalhe ou de exemplo de código.
 
@@ -23,7 +23,7 @@ Antes de mudar qualquer coisa, identifique e anote no relatório:
 - **Tipo:** produto usado todo dia (app, painel, ferramenta) ou página vista poucas vezes (marketing, landing, deck). O tipo define o orçamento de movimento (Passo 3).
 - **Gatilho de cada animação:** carga da página, clique, hover, teclado, scroll ou automática.
 
-## Passo 2 - Auditoria: os 20 princípios
+## Passo 2 - Auditoria: os 29 princípios
 
 Passe por **todas** as linhas da tabela, na ordem. Para cada uma, procure o sinal no arquivo e aplique a correção. Uma linha sem problema vira "ok" no relatório; nenhuma linha fica de fora.
 
@@ -49,8 +49,17 @@ Passe por **todas** as linhas da tabela, na ordem. Para cada uma, procure o sina
 | 18  | Postel's law (lei de Postel)               | `pattern` rígido, máscaras obrigatórias, mensagem "somente números"                                                                       | Aceitar variações (espaço, hífen, parênteses), normalizar e só então validar; `type`, `inputmode` e `autocomplete` corretos                       |
 | 19  | Jakob's law (lei de Jakob)                 | Logo que não leva à home; carrinho ou conta fora do canto superior direito; busca escondida no desktop; Esc que não fecha; deck sem setas | Seguir a convenção correspondente                                                                                                                 |
 | 20  | Frequency of use (frequência de uso)       | Animação em algo disparado pelo teclado ou visto muitas vezes (paleta de comandos, atalhos, toolbar, navegação por setas, hover de lista) | Aplicar as regras de frequência do Passo 3                                                                                                        |
+| 21  | Origem do toque                            | Popover, menu ou dropdown que cresce do centro; modal que surge do nada, sem relação com o botão que o abriu                             | `transform-origin` no lado do gatilho (ex.: `top left` num menu abaixo do botão); com Radix ou Popper, a variável de origem que eles expõem       |
+| 22  | Efeito elástico                            | Arrastar, swipe ou scroll que para seco no limite; bottom sheet que não reage ao puxar além do fim                                      | Resistência no limite (o elemento anda menos que o dedo) e volta com ease-out; nunca em controles de clique                                       |
+| 23  | Movimento interrompível                    | Animação que precisa terminar antes de aceitar novo clique; `animation` com keyframes num estado que pode reverter (abrir e fechar)       | `transition` (que reverte de onde está) em vez de keyframes; nada de bloquear clique ou `pointer-events: none` durante a animação                 |
+| 24  | Tesler's law (lei de Tesler)               | Formulário que pede o que o sistema pode descobrir (CEP e endereço, bandeira do cartão, fuso); configuração obrigatória antes do uso   | O sistema absorve a complexidade: preencher pelo CEP, detectar bandeira, padrões sensatos, configuração opcional depois                            |
+| 25  | Peak-end rule (regra do pico e fim)        | Conclusão de tarefa sem celebração nem próximo passo; erro no fim do fluxo (pagamento, envio) com mensagem técnica; deck que termina em "Obrigado" | Caprichar no pico (momento de valor) e no fim: confirmação clara, resumo, próximo passo; erros finais com saída; deck termina na conclusão e no pedido |
+| 26  | Serial position (posição serial)           | Itens mais importantes no meio de menu, lista ou slide; navegação com o principal no centro                                             | Principais no início e no fim (primeiro e último itens da navegação, abertura e fechamento do deck)                                                 |
+| 27  | Goal gradient (gradiente de meta)          | Fluxo de várias etapas sem indicador de progresso; barra que começa em 0% mesmo com etapas já feitas                                     | Progresso visível (etapa 2 de 4); contar o que já foi feito (cadastro iniciado conta como etapa); etapas finais curtas                           |
+| 28  | Pareto principle (princípio de Pareto)     | Ações raras com o mesmo peso das frequentes; tela de configurações em primeiro plano                                                      | Os 20% de ações mais usadas em destaque e acessíveis em 1 clique; o resto em menus ou "Mais"                                                      |
+| 29  | Occam's razor (navalha de Occam)           | Elementos, etapas ou campos que não mudam a decisão da pessoa; dois controles fazendo a mesma coisa                                      | Remover o que não serve à tarefa (como proposta, se remover texto); entre duas soluções que funcionam, a mais simples                              |
 
-Além das 20 linhas, confira sempre os dois itens transversais, que também entram no relatório:
+Além das 29 linhas, confira sempre os dois itens transversais, que também entram no relatório:
 
 - **Movimento reduzido:** existe `@media (prefers-reduced-motion: reduce)` trocando deslocamento e zoom por fade curto ou nada, sem desligar spinners e barras de progresso.
 - **Desempenho:** só `transform` e `opacity` são animados. Nada de `transition: all` nem animar `top`, `left`, `width`, `height` ou `margin`.
@@ -116,7 +125,7 @@ Antes de entregar, confira no arquivo final:
 Entregue, nesta ordem:
 
 1. **Contexto:** meio, tipo e o orçamento usado.
-2. **Tabela dos 20 princípios**, com as 20 linhas sempre presentes, mais as linhas de movimento reduzido e de desempenho:
+2. **Tabela dos 29 princípios**, com as 29 linhas sempre presentes, mais as linhas de movimento reduzido e de desempenho:
 
    | #   | Princípio                            | Status                                    | O que foi feito ou proposto |
    | --- | ------------------------------------ | ----------------------------------------- | --------------------------- |
@@ -136,4 +145,4 @@ Entregue, nesta ordem:
 | Pular planos, menu ou conteúdo extenso dizendo que "é decisão de negócio" | A pessoa fica sem proposta; destacar e agrupar não removem nada e podem ser aplicados    |
 | Corrigir tamanho de botão e esquecer o estado `:active`                   | Sem resposta ao clique, a interface parece travada                                       |
 | Barra de gráfico que cresce em 700 ms ou mais                             | A plateia espera a animação terminar; o destaque deve aparecer, não demorar              |
-| Ajustar só o que estava claramente quebrado                               | Os princípios 15, 16 e 19 costumam passar batido; a tabela do relatório existe para isso |
+| Ajustar só o que estava claramente quebrado                               | Os princípios 15, 16, 19 e 24 a 29 costumam passar batido; a tabela do relatório existe para isso |

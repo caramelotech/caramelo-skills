@@ -1,8 +1,8 @@
-# Os 20 princípios de UX e animação
+# Os 29 princípios de UX e animação
 
 Referência detalhada da skill `ux-motion-principles`. Cada princípio tem: o que é, como aplicar em sites, como aplicar em slides, valores de partida e o erro mais comum. Os números são pontos de partida para testar, não leis: quando as fontes divergem, isso está indicado.
 
-Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Johnston e Frank Thomas, _The Illusion of Life_, 1981), adaptados para interfaces. Os 13 a 19 são leis de UX da psicologia e da engenharia. O 20 é um critério de produto para decidir quanto animar.
+Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Johnston e Frank Thomas, _The Illusion of Life_, 1981), adaptados para interfaces. Os 13 a 19 são leis de UX da psicologia e da engenharia. O 20 é um critério de produto para decidir quanto animar. Os 21 a 23 completam o movimento (origem, limite e interrupção) e os 24 a 29 são leis de UX sobre esforço, memória e motivação.
 
 ## Sumário
 
@@ -28,6 +28,15 @@ Os princípios 1 a 12 vêm dos 12 princípios de animação da Disney (Ollie Joh
 | 18  | Postel's law (lei de Postel)               | A entrada aceita as variações que as pessoas digitam?      |
 | 19  | Jakob's law (lei de Jakob)                 | Funciona como os sites que a pessoa já conhece?            |
 | 20  | Frequency of use (frequência de uso)       | Quantas vezes por dia a pessoa vê essa animação?           |
+| 21  | Origem do toque                            | O elemento cresce a partir de quem o chamou?               |
+| 22  | Efeito elástico                            | O limite do arraste é sentido sem parecer travado?         |
+| 23  | Movimento interrompível                    | Dá para mudar de ideia no meio da animação?                |
+| 24  | Tesler's law (lei de Tesler)               | Quem carrega a complexidade: a pessoa ou o sistema?        |
+| 25  | Peak-end rule (regra do pico e fim)        | O momento de valor e o final estão caprichados?            |
+| 26  | Serial position (posição serial)           | O mais importante está no início ou no fim?                |
+| 27  | Goal gradient (gradiente de meta)          | A pessoa vê quanto falta para terminar?                    |
+| 28  | Pareto principle (princípio de Pareto)     | As ações mais usadas estão em destaque?                    |
+| 29  | Occam's razor (navalha de Occam)           | Tem algo aqui que poderia sair sem perda?                  |
 
 ## 1. Squash & stretch (comprime e estica)
 
@@ -590,6 +599,113 @@ Não use `type="number"` em CEP, CPF, cartão ou código: ele descarta zeros à 
 
 **Erro comum.** Animar com bounce a paleta de comandos que a pessoa abre o dia inteiro.
 
+## 21. Origem do toque
+
+**O que é.** O que aparece deve crescer a partir de onde foi chamado. Um menu que nasce do botão mostra a relação de causa e efeito; um menu que cresce do próprio centro parece surgir do nada.
+
+**Em sites.** Ajuste `transform-origin` para o lado do gatilho: um dropdown abaixo de um botão alinhado à esquerda cresce de `top left`; um menu de contexto cresce do ponto do clique. Bibliotecas de posicionamento expõem a origem calculada (Radix: `--radix-popover-content-transform-origin`; Floating UI: o lado em `placement`). Modais centralizados são exceção: crescem do centro, com escala de 0.95 a 1.
+
+```css
+.dropdown {
+  transform-origin: var(--radix-dropdown-menu-content-transform-origin, top left);
+  transition: transform 150ms var(--ease-out), opacity 150ms var(--ease-out);
+}
+.dropdown[data-state="closed"] { transform: scale(0.95); opacity: 0; }
+```
+
+**Em slides.** Um detalhe ampliado (zoom num trecho de gráfico) cresce a partir do ponto que ele detalha.
+
+**Erro comum.** Popover com `transform-origin: center` (o padrão), que parece flutuar sem vínculo com o botão.
+
+## 22. Efeito elástico
+
+**O que é.** No limite de algo arrastável (fim da lista, bottom sheet, carrossel), o elemento resiste em vez de parar seco, e volta ao soltar. Mostra que existe um limite sem parecer travado.
+
+**Em sites.** O scroll nativo do iOS e do macOS já faz isso; não o desative com `overscroll-behavior: none` sem motivo (use `contain` só para impedir que o scroll vaze para a página). Em componentes arrastáveis próprios, faça o elemento andar uma fração do dedo além do limite (ex.: `distância * 0.3`, ou uma curva que diminui com a distância) e voltar com ease-out em 200 a 300 ms.
+
+```js
+// além do limite, o elemento anda cada vez menos que o dedo
+const rubberBand = (overshoot, max = 120) => max * (1 - 1 / (overshoot / max + 1));
+```
+
+**Em slides.** Não se aplica, exceto em decks HTML com navegação por swipe.
+
+**Erro comum.** Bounce elástico em clique de botão ou em abertura de modal. O efeito é para gestos de arrastar no limite, não para animação de entrada.
+
+## 23. Movimento interrompível
+
+**O que é.** A pessoa pode mudar de ideia no meio da animação: clicar de novo, fechar o que está abrindo, arrastar de volta. A interface responde na hora, a partir do ponto em que está, sem esperar terminar.
+
+**Em sites.** Use `transition` para estados que vão e voltam (abrir e fechar, expandir e recolher): a transição reverte do ponto atual. `@keyframes` reiniciam do zero e devem ficar para entradas únicas. Nunca bloqueie cliques com `pointer-events: none` ou flags de "animando" durante a animação. Em JS, a Web Animations API (`animation.reverse()`) e bibliotecas com física (Motion, React Spring) já são interrompíveis.
+
+**Em slides.** Avançar durante uma revelação mostra o estado final na hora, sem esperar.
+
+**Erro comum.** Accordion que ignora o segundo clique enquanto abre, ou menu que termina de abrir antes de fechar.
+
+## 24. Tesler's law (lei de Tesler)
+
+**O que é.** Toda tarefa tem uma complexidade que não pode ser eliminada, só deslocada. A pergunta é quem fica com ela: a pessoa ou o sistema (Larry Tesler, conservação da complexidade).
+
+**Em sites.** O sistema absorve o que puder: endereço preenchido pelo CEP, bandeira do cartão detectada pelos dígitos, fuso e idioma do navegador, valores padrão sensatos, configuração avançada opcional e depois do primeiro uso.
+
+**Em slides.** Quem apresenta faz a síntese: o slide traz a conclusão, não a planilha para a plateia interpretar.
+
+**Limite.** Simplificar demais esconde controle de quem precisa. Ofereça o avançado como opção, não remova.
+
+**Erro comum.** Formulário que pede cidade e estado depois do CEP.
+
+## 25. Peak-end rule (regra do pico e fim)
+
+**O que é.** As pessoas julgam uma experiência pelo momento mais intenso (o pico) e pelo final, não pela média (Kahneman e colegas, 1993).
+
+**Em sites.** Identifique o pico (o momento em que a pessoa recebe valor) e o fim (conclusão de compra, envio, cadastro) e capriche neles: confirmação clara, resumo do que aconteceu, próximo passo, um detalhe de celebração rara (veja frequência de uso). Erros no fim do fluxo são os mais caros: mensagem humana e saída clara.
+
+**Em slides.** O último slide é o que fica: conclusão e pedido, não "Obrigado" ou "Perguntas?". O pico é o dado ou a demonstração mais forte.
+
+**Erro comum.** Fluxo de compra caprichado que termina numa página genérica "Pedido recebido" sem número, prazo nem próximo passo.
+
+## 26. Serial position (posição serial)
+
+**O que é.** Lembramos melhor os primeiros e os últimos itens de uma sequência (efeitos de primazia e recência, Ebbinghaus).
+
+**Em sites.** Os itens mais importantes vão no início e no fim da navegação (por isso a home fica à esquerda e a conta ou o carrinho à direita). Em listas longas de benefícios, o mais forte primeiro e o segundo mais forte por último.
+
+**Em slides.** Abertura e fechamento carregam a mensagem principal; o meio traz a evidência. Repita a conclusão no fim.
+
+**Erro comum.** Esconder a ação mais usada no meio de um menu de oito itens.
+
+## 27. Goal gradient (gradiente de meta)
+
+**O que é.** A motivação aumenta conforme a meta fica mais próxima (Clark Hull, 1932; Kivetz e colegas, 2006, com cartões de fidelidade).
+
+**Em sites.** Mostre o progresso em fluxos de várias etapas ("Etapa 2 de 4", barra de progresso). Conte o que já foi feito: um cadastro iniciado pode começar com a primeira etapa marcada. Deixe as etapas finais curtas. Em perfis e onboarding, "Perfil 80% completo" com o item que falta.
+
+**Em slides.** Uma agenda discreta ou numeração ("3 de 5") em apresentações longas mostra quanto falta.
+
+**Limite.** Progresso falso (barra que avança sem relação com o trabalho real) quebra a confiança.
+
+**Erro comum.** Checkout de cinco etapas sem nenhuma indicação de quantas faltam.
+
+## 28. Pareto principle (princípio de Pareto)
+
+**O que é.** Em muitos sistemas, cerca de 80% dos efeitos vêm de 20% das causas. Em interfaces: poucas funcionalidades concentram quase todo o uso.
+
+**Em sites.** Use dados (analytics, pesquisa) para descobrir as ações mais usadas e dê a elas destaque e acesso em um clique. O resto vai para menus, "Mais" ou configurações. Priorize correções e melhorias pelos fluxos que mais pessoas usam.
+
+**Em slides.** Os poucos pontos que sustentam a conclusão ganham slide próprio; o resto vai para o apêndice.
+
+**Erro comum.** Toolbar com vinte botões do mesmo tamanho, metade deles usados uma vez por mês.
+
+## 29. Occam's razor (navalha de Occam)
+
+**O que é.** Entre soluções que resolvem igualmente bem, a mais simples é a melhor. Cada elemento a mais precisa se justificar.
+
+**Em sites.** Para cada elemento, campo ou etapa, pergunte: se sair, a pessoa perde algo? Se não, ele é candidato a sair. Remover texto ou funcionalidade é decisão de produto (vira proposta no relatório); remover decoração duplicada pode ser aplicado.
+
+**Em slides.** Tudo que não sustenta o título do slide sai: logos repetidos, rodapés carregados, ícones decorativos.
+
+**Erro comum.** Somar uma explicação, um tooltip e um modal de ajuda para um campo que ficaria claro com um rótulo melhor.
+
 ## Acessibilidade e desempenho (valem para todos)
 
 - **Movimento reduzido.** Respeite `prefers-reduced-motion: reduce` (técnica C39 do W3C; a WCAG 2.3.3 é AAA). Troque deslocamentos, zoom e parallax por fade curto ou nenhuma animação. Não desligue indicadores funcionais (spinner, barra de progresso): reduza-os.
@@ -621,3 +737,7 @@ Não use `type="number"` em CEP, CPF, cartão ou código: ele descarta zeros à 
 - Cowan, N. (2001). [The magical number 4 in short-term memory](https://pmc.ncbi.nlm.nih.gov/articles/PMC2864034/)
 - MDN: [prefers-reduced-motion](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion), [View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API), [linear() easing function](https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear), [offset-path](https://developer.mozilla.org/en-US/docs/Web/CSS/offset-path), [aria-live](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Attributes/aria-live), [HTML autocomplete](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete)
 - Paul Lewis: [FLIP Your Animations](https://aerotwist.com/blog/flip-your-animations/)
+- Laws of UX (Jon Yablonski): [Tesler's Law](https://lawsofux.com/teslers-law/), [Peak-End Rule](https://lawsofux.com/peak-end-rule/), [Serial Position Effect](https://lawsofux.com/serial-position-effect/), [Goal-Gradient Effect](https://lawsofux.com/goal-gradient-effect/), [Pareto Principle](https://lawsofux.com/pareto-principle/), [Occam's Razor](https://lawsofux.com/occams-razor/)
+- Nielsen Norman Group: [The Peak-End Rule](https://www.nngroup.com/articles/peak-end-rule/), [Serial Position Effect](https://www.nngroup.com/articles/serial-position-effect/)
+- Kivetz, Urminsky e Zheng (2006). [The Goal-Gradient Hypothesis Resurrected](https://doi.org/10.1509/jmkr.43.1.39)
+- Radix UI: [Popover, transform origin](https://www.radix-ui.com/primitives/docs/components/popover) ; MDN: [transform-origin](https://developer.mozilla.org/en-US/docs/Web/CSS/transform-origin), [overscroll-behavior](https://developer.mozilla.org/en-US/docs/Web/CSS/overscroll-behavior), [Web Animations API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API)
