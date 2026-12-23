@@ -1,10 +1,15 @@
 # Caramelo Skills 🐶
 
-Repositório de skills, agents e plugins para desenvolvimento de software. As skills são organizadas em **categorias** e distribuídas como plugins instaláveis via marketplace do Claude Code.
+Skills e agents para usar no Claude Code no dia a dia de quem desenvolve software. Uma skill é um pacote de instruções que ensina o agente a fazer uma tarefa, como revisar código ou planejar commits.
+
+As skills são divididas em **categorias**. Você instala só as que for usar.
 
 ## Estrutura
 
-O repositório tem quatro áreas principais: `skills/` (skills agrupadas por categoria, cada categoria um plugin independente do Claude Code), `agents/` (orquestradores que combinam múltiplas skills), `plugins/` (integrações com ferramentas externas, não confundir com os plugins do Claude Code) e `templates/` (ponto de partida para cada um desses itens). O registro do marketplace fica em `.claude-plugin/marketplace.json` e o histórico de versões em `CHANGELOG.md`. Detalhes de como criar cada item estão no [guia de contribuição](.github/CONTRIBUTING.md).
+- `skills/` - skills agrupadas por categoria. Cada categoria é um plugin independente do Claude Code
+- `agents/` - roteiros que combinam várias skills
+- `templates/` - ponto de partida para criar uma skill, um agent ou uma integração
+- `.claude-plugin/marketplace.json` - registro das categorias no marketplace
 
 ## Categorias disponíveis
 
@@ -75,7 +80,7 @@ cat skills/<categoria>/skills/<nome-da-skill>/SKILL.md
 
 ### Agents
 
-Os agents combinam múltiplas skills para tarefas complexas. Cada um tem seu próprio `README.md` com instruções detalhadas:
+Os agents combinam várias skills em uma tarefa maior. O `README.md` de cada um explica como usar:
 
 - [`code-reviewer`](agents/code-reviewer/README.md) - Revisão completa: qualidade + segurança
 - [`test-generator`](agents/test-generator/README.md) - Geração de suite de testes para um módulo
@@ -103,6 +108,12 @@ O repositório segue [Versionamento Semântico](https://semver.org/lang/pt-BR/) 
 
 Todas as mudanças notáveis são documentadas em [`CHANGELOG.md`](CHANGELOG.md), seguindo [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
-## Contribuindo
+## Como contribuir
 
-Quer adicionar uma skill, um agent ou uma categoria nova? Veja o guia em [CONTRIBUTING.md](.github/CONTRIBUTING.md).
+Para criar uma skill, um agent ou uma categoria, siga o [guia deste repositório](.github/CONTRIBUTING.md).
+
+## Licença
+
+[MIT](LICENSE)
+
+Um projeto [Caramelo Tech](https://caramelotech.com.br).
