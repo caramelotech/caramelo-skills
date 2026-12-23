@@ -4,13 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) and other coding age
 
 ## O que é este repositório
 
-Coleção de **skills**, **agents** e **plugins** reutilizáveis para desenvolvimento de software. As skills seguem o padrão do repositório [anthropics/skills](https://github.com/anthropics/skills) e podem ser registradas como plugins no Claude Code.
+Coleção de **skills** e **agents** reutilizáveis para desenvolvimento de software. As skills seguem o padrão do repositório [anthropics/skills](https://github.com/anthropics/skills) e podem ser registradas como plugins no Claude Code.
 
 ## Estrutura
 
 - `skills/` - Skills agrupadas por categoria (`development`, `writing`, `devops`, `design`, `study`, `go`, `career`). Cada categoria é um plugin independente do Claude Code: `skills/<categoria>/.claude-plugin/plugin.json` (manifesto com nome, versão, descrição, autor) + `skills/<categoria>/skills/<nome>/SKILL.md` (a subpasta `skills/` dentro da categoria é a convenção de escaneamento padrão do Claude Code).
+- `skills/<categoria>/shared/` - Arquivos usados por várias skills da categoria, como preferências e perfil. Só existe em algumas.
 - `agents/` - Orquestradores que combinam múltiplas skills. Cada agente tem seu próprio `README.md` descrevendo fluxo de execução, inputs e outputs.
-- `plugins/` - Integrações com ferramentas externas (`vscode/`, `mcp/`), não confundir com os plugins do Claude Code em `skills/`. Cada integração tem seu próprio `README.md` com instruções de instalação.
+- `plugins/` - Ainda não existe. É o lugar reservado para integrações com ferramentas externas (VS Code, MCP), que não são os plugins do Claude Code em `skills/`. A primeira integração cria a pasta a partir de `templates/plugin.md`.
 - `templates/` - Templates base para criar novos itens (`skill.md`, `agent.md`, `plugin.md`).
 - `.claude-plugin/marketplace.json` - Registro das categorias como plugins instaláveis no Claude Code (`/plugin marketplace add` + `/plugin install <categoria>@caramelo-skills`).
 - `CHANGELOG.md` - Histórico de versões do marketplace e das categorias, no formato Keep a Changelog.
@@ -24,8 +25,8 @@ Coleção de **skills**, **agents** e **plugins** reutilizáveis para desenvolvi
 - O corpo do `SKILL.md` é em pt-BR; exemplos de código devem estar em inglês.
 - Agents devem declarar: tipo (autônomo ou assistido), skills utilizadas (caminho completo `skills/<categoria>/skills/<nome>/SKILL.md`), ferramentas necessárias, fluxo de execução e tabela de inputs/outputs.
 - Plugins de integração externa (`plugins/`) devem declarar: plataforma, versão mínima, dependências, instalação e configuração.
-- Ao adicionar, remover ou mover uma skill, atualize o `plugin.json` da categoria correspondente e, se necessário, `.claude-plugin/marketplace.json`.
-- Mudanças que afetem a estrutura pública (caminhos de skills, nomes de categorias) exigem bump de versão - seguir SemVer e registrar em `CHANGELOG.md`.
+- Cada categoria encontra as próprias skills, sem registro manual. Só edite a descrição e as keywords do `plugin.json` se a skill nova mudar o que a categoria cobre.
+- Toda mudança em skill sobe a versão da categoria (SemVer, no `plugin.json`), entra no `CHANGELOG.md` e atualiza a tabela do `README.md`. Mudança estrutural (caminho novo, categoria renomeada ou removida) também sobe a versão do marketplace.
 
 ## Relação entre itens
 
