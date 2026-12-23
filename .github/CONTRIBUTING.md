@@ -126,7 +126,7 @@ Rode alguns prompts reais (as frases que motivaram a skill) e confira se ela é 
 
 ## Código de Conduta
 
-Ao contribuir, você concorda em seguir o [Código de Conduta da Caramelo Tech](https://github.com/caramelotech/.github/blob/main/CODE_OF_CONDUCT.md).
+Ao contribuir, você concorda em seguir o [Código de Conduta da Caramelo Tech](https://github.com/caramelotech/.github/blob/main/.github/CODE_OF_CONDUCT.md).
 
 ## Referências
 
