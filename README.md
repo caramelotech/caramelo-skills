@@ -1,15 +1,17 @@
 # Caramelo Skills 🐶
 
-Skills e agents para usar no Claude Code no dia a dia de quem desenvolve software. Uma skill é um pacote de instruções que ensina o agente a fazer uma tarefa, como revisar código ou planejar commits.
+Skills e agents para usar no Claude Code, no Cursor e no Grok Build no dia a dia de quem desenvolve software. Uma skill é um pacote de instruções que ensina o agente a fazer uma tarefa, como revisar código ou planejar commits.
 
 As skills são divididas em **categorias**. Você instala só as que for usar.
 
 ## Estrutura
 
-- `skills/` - skills agrupadas por categoria. Cada categoria é um plugin independente do Claude Code
+- `skills/` - skills agrupadas por categoria. Cada categoria é um plugin independente
 - `agents/` - roteiros que combinam várias skills
 - `templates/` - ponto de partida para criar uma skill, um agent ou uma integração
-- `.claude-plugin/marketplace.json` - registro das categorias no marketplace
+- `.claude-plugin/marketplace.json` - registro das categorias no marketplace do Claude Code
+- `.cursor-plugin/marketplace.json` - registro das categorias no marketplace do Cursor
+- `.grok-plugin/marketplace.json` - registro das categorias no marketplace do Grok Build
 
 ## Categorias disponíveis
 
@@ -70,6 +72,89 @@ As skills são divididas em **categorias**. Você instala só as que for usar.
    claude plugin validate ./skills/<categoria>
    ```
 
+### Via marketplace do Cursor
+
+O Cursor importa skills de um repositório GitHub quando ele está empacotado como marketplace de plugins. Este repositório já traz esse catálogo em `.cursor-plugin/marketplace.json`.
+
+1. Abra **Customize** na barra lateral.
+2. Escolha **From GitHub Repository** e informe:
+
+   ```
+   https://github.com/caramelotech/caramelo-skills
+   ```
+
+3. Instale a categoria que você precisa (`development`, `writing`, `devops`, `design`, `study`, `go` ou `career`) e escolha o escopo de usuário ou de projeto.
+
+As skills instaladas aparecem em **Customize → Skills** e no menu `/` do chat, pelo nome da skill, por exemplo `/code-review`.
+
+Para testar um clone local sem publicar, copie a pasta da categoria para os plugins locais do Cursor e recarregue a janela:
+
+```bash
+mkdir -p ~/.cursor/plugins/local
+cp -R skills/development ~/.cursor/plugins/local/development
+```
+
+Copie a pasta inteira da categoria. Skills como `code-review` leem arquivos em `shared/` ao lado de `skills/`; copiar só a pasta de uma skill quebra esse caminho.
+
+Em um time, o mesmo repositório pode ser importado como marketplace em **Dashboard → Plugins & MCPs**.
+
+### Via marketplace do Grok Build
+
+O Grok Build lê o catálogo nativo em `.grok-plugin/marketplace.json` e também o catálogo do Claude Code.
+
+1. Registre este repositório como marketplace:
+
+   ```bash
+   grok plugin marketplace add caramelotech/caramelo-skills
+   ```
+
+   Também vale um clone local:
+
+   ```bash
+   grok plugin marketplace add /caminho/para/caramelo-skills
+   ```
+
+2. Instale a categoria que você precisa. O `--trust` confirma a instalação:
+
+   ```bash
+   grok plugin install development --trust
+   grok plugin install writing --trust
+   grok plugin install devops --trust
+   grok plugin install design --trust
+   grok plugin install study --trust
+   grok plugin install go --trust
+   grok plugin install career --trust
+   ```
+
+   Na interface do terminal, `/marketplace` abre o catálogo: `i` instala o plugin selecionado.
+
+3. Confira o que carregou:
+
+   ```bash
+   grok plugin list
+   grok inspect
+   ```
+
+As skills da categoria entram no menu `/` pelo nome, por exemplo `/commit-plan`. Se o nome coincidir com uma skill nativa do Grok Build, use o nome com o prefixo da categoria, por exemplo `/development:code-review`.
+
+Para validar antes de publicar alterações:
+
+```bash
+grok plugin validate ./skills/<categoria>
+```
+
+Outra forma, sem marketplace: aponte o Grok Build para as pastas de skills do clone. Em `~/.grok/config.toml`:
+
+```toml
+[skills]
+paths = [
+  "~/caminho/para/caramelo-skills/skills/development/skills",
+  "~/caminho/para/caramelo-skills/skills/writing/skills"
+]
+```
+
+Inclua só as categorias que for usar. Esse caminho mantém a pasta da categoria no clone, então `shared/` continua acessível.
+
 ### Como contexto manual
 
 Copie o conteúdo de um `SKILL.md` e use como contexto em qualquer LLM:
@@ -87,6 +172,8 @@ Os agents combinam várias skills em uma tarefa maior. O `README.md` de cada um 
 - [`doc-writer`](agents/doc-writer/README.md) - Geração de documentação técnica
 - [`frontend-builder`](agents/frontend-builder/README.md) - Construção de páginas e componentes de frontend com lint automático, revisão e teste no navegador
 
+No Cursor e no Grok Build, instale as categorias citadas pelo agent e siga o fluxo do `README.md` dele. A definição pronta de subagent e o hook em `frontend-builder` são do Claude Code.
+
 ## Preferências
 
 Algumas categorias lembram as preferências de cada pessoa entre sessões, para não perguntar tudo de novo a cada uso. As preferências ficam em arquivos na pasta do usuário, nunca neste repositório:
@@ -97,14 +184,16 @@ Algumas categorias lembram as preferências de cada pessoa entre sessões, para 
 | `career`      | `~/.claude/career/profile.json`          | Trajetória profissional, pasta de destino, idioma, formatos e objetivo de carreira                   |
 | `study`       | `~/.claude/lecture-notes/courses.json`   | Cursos e pastas onde ficam as notas de cada um                                                       |
 
+Esses caminhos valem também no Cursor e no Grok Build: as skills leem e gravam os mesmos arquivos.
+
 Para mudar uma preferência, use `--reconfigurar` na skill, `--preferencias` para ver as atuais (em `development`) ou peça em linguagem natural.
 
 ## Versionamento
 
 O repositório segue [Versionamento Semântico](https://semver.org/lang/pt-BR/) em dois níveis:
 
-- **Marketplace** (`.claude-plugin/marketplace.json`, campo `version`): versão geral do catálogo de categorias.
-- **Categoria** (`skills/<categoria>/.claude-plugin/plugin.json`, campo `version`): versão própria de cada categoria, incrementada apenas quando ela muda.
+- **Marketplace** (`.claude-plugin/marketplace.json`, `.cursor-plugin/marketplace.json` e `.grok-plugin/marketplace.json`, campo `version`): versão geral do catálogo de categorias. Os três arquivos sobem juntos.
+- **Categoria** (`skills/<categoria>/.claude-plugin/plugin.json` e `skills/<categoria>/.cursor-plugin/plugin.json`, campo `version`): versão própria de cada categoria, incrementada apenas quando ela muda.
 
 Todas as mudanças notáveis são documentadas em [`CHANGELOG.md`](CHANGELOG.md), seguindo [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 

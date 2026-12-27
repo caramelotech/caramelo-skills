@@ -5,7 +5,7 @@
     "url": "https://github.com/caramelotech/caramelo-skills"
   },
   "description": "Skills reutilizáveis para desenvolvimento de software, organizadas por categoria: desenvolvimento, escrita, devops, design, estudos, Go e carreira",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "plugins": [
     {
       "name": "development",

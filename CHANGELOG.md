@@ -10,6 +10,8 @@ Cada categoria em `skills/` tem sua própria versão, declarada em `.claude-plug
 
 ### Adicionado
 
+- Marketplaces do Cursor (`.cursor-plugin/marketplace.json`) e do Grok Build (`.grok-plugin/marketplace.json`), e manifesto `.cursor-plugin/plugin.json` em cada categoria, para instalar as mesmas skills no Cursor e no Grok Build. O README passa a documentar a instalação nos dois. Marketplace 2.4.0.
+
 - Skill `learn-anything` na categoria `study` (1.1.0): ensina um assunto ou habilidade em três modos: `aprofundar` (conceito, duas analogias com seus limites, aplicações reais, contrapontos, perspectivas de outras áreas e 5 perguntas avançadas corrigidas depois), `clarear` (passo a passo, imagem mental, exemplo concreto, comparação, atalho de memória e explicação de volta) e `habilidade` (caminho de quem domina há 20 anos, fundamentos 80/20, plano diário por semana com recursos gratuitos ou baratos e primeiro passo de hoje). Parâmetros `tema`, `--modo`, `--nivel`, `--tempo` e `--prazo`.
 - Skill `mind-coach` na categoria `study` (1.1.0): modo `programa` (plano de N dias, 30 por padrão, com rotina diária, fases, técnicas de memorização e reflexão, leituras conferidas, descanso, acompanhamento e plano B) e modo `bloqueio` (procrastinação, burnout, medo, perfeccionismo analisados como um cientista cognitivo: causas prováveis, ciclo do comportamento, plano de hábitos e experimento de 7 dias). Usa técnicas com evidência (prática de recuperação, repetição espaçada, intenção de implementação), não substitui terapia e, diante de sinais de alerta, interrompe o plano e indica ajuda profissional (CVV 188).
 
