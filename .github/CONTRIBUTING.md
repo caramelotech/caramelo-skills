@@ -77,7 +77,7 @@ skills/<categoria>/
 2. Adicione `skills/<categoria>/skills/<nome>/SKILL.md` com pelo menos uma skill.
 3. Registre a categoria nos três marketplaces, no array `plugins`:
    - `.claude-plugin/marketplace.json` e `.grok-plugin/marketplace.json`: `name`, `source` (`./skills/<categoria>`), `description`, `category` e `tags`.
-   - `.cursor-plugin/marketplace.json`: `name`, `source` (`skills/<categoria>`), `description`, `version`, `category` e `tags`.
+   - `.cursor-plugin/marketplace.json`: `name`, `source` (`skills/<categoria>`), `description`, `category` e `tags`. Não repita a `version` da categoria: ela vem do `plugin.json`.
 4. Suba a versão dos três marketplaces e valide:
 
    ```bash
@@ -109,10 +109,10 @@ Grok Build:
 
 ```bash
 grok plugin marketplace add /caminho/para/caramelo-skills
-grok plugin install <categoria> --trust
+grok plugin install <categoria>
 ```
 
-No Cursor, importe o clone em **Customize → From GitHub Repository** só depois do push, ou copie a pasta da categoria para `~/.cursor/plugins/local/<categoria>` e recarregue a janela.
+No Cursor, apague a cópia anterior em `~/.cursor/plugins/local/<categoria>`, se houver, copie a pasta da categoria para lá e recarregue a janela. Depois do push, também dá para importar o repositório em **Customize → From GitHub Repository**, se a opção aparecer na sua conta.
 
 Rode alguns prompts reais (as frases que motivaram a skill) e confira se ela é acionada e produz o resultado esperado.
 

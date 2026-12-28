@@ -85,18 +85,21 @@ O Cursor importa skills de um repositório GitHub quando ele está empacotado co
 
 3. Instale a categoria que você precisa (`development`, `writing`, `devops`, `design`, `study`, `go` ou `career`) e escolha o escopo de usuário ou de projeto.
 
+A documentação do Cursor só descreve a importação de repositório para times (veja abaixo). Se a opção **From GitHub Repository** não aparecer na sua conta, use a cópia local.
+
 As skills instaladas aparecem em **Customize → Skills** e no menu `/` do chat, pelo nome da skill, por exemplo `/code-review`.
 
-Para testar um clone local sem publicar, copie a pasta da categoria para os plugins locais do Cursor e recarregue a janela:
+Para instalar a partir de um clone local, copie a pasta da categoria para os plugins locais do Cursor e recarregue a janela. O `rm -rf` apaga a cópia anterior, para que a atualização não caia dentro dela:
 
 ```bash
 mkdir -p ~/.cursor/plugins/local
+rm -rf ~/.cursor/plugins/local/development
 cp -R skills/development ~/.cursor/plugins/local/development
 ```
 
 Copie a pasta inteira da categoria. Skills como `code-review` leem arquivos em `shared/` ao lado de `skills/`; copiar só a pasta de uma skill quebra esse caminho.
 
-Em um time, o mesmo repositório pode ser importado como marketplace em **Dashboard → Plugins & MCPs**.
+Em um time (planos Teams e Enterprise), o mesmo repositório pode ser importado como marketplace em **Dashboard → Plugins & MCPs**.
 
 ### Via marketplace do Grok Build
 
@@ -114,17 +117,19 @@ O Grok Build lê o catálogo nativo em `.grok-plugin/marketplace.json` e também
    grok plugin marketplace add /caminho/para/caramelo-skills
    ```
 
-2. Instale a categoria que você precisa. O `--trust` confirma a instalação:
+2. Instale a categoria que você precisa:
 
    ```bash
-   grok plugin install development --trust
-   grok plugin install writing --trust
-   grok plugin install devops --trust
-   grok plugin install design --trust
-   grok plugin install study --trust
-   grok plugin install go --trust
-   grok plugin install career --trust
+   grok plugin install development
+   grok plugin install writing
+   grok plugin install devops
+   grok plugin install design
+   grok plugin install study
+   grok plugin install go
+   grok plugin install career
    ```
+
+   Se o Grok Build exigir a flag `--trust`, confira antes em `grok plugin install --help` o que ela autoriza e revise o conteúdo da categoria.
 
    Na interface do terminal, `/marketplace` abre o catálogo: `i` instala o plugin selecionado.
 

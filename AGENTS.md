@@ -14,8 +14,8 @@ Coleção de **skills** e **agents** reutilizáveis para desenvolvimento de soft
 - `plugins/` - Ainda não existe. É o lugar reservado para integrações com ferramentas externas (VS Code, MCP), que não são os plugins do Claude Code em `skills/`. A primeira integração cria a pasta a partir de `templates/plugin.md`.
 - `templates/` - Templates base para criar novos itens (`skill.md`, `agent.md`, `plugin.md`).
 - `.claude-plugin/marketplace.json` - Registro das categorias como plugins instaláveis no Claude Code (`/plugin marketplace add` + `/plugin install <categoria>@caramelo-skills`).
-- `.cursor-plugin/marketplace.json` - Registro das categorias como plugins instaláveis no Cursor (Customize → From GitHub Repository).
-- `.grok-plugin/marketplace.json` - Registro das categorias como plugins instaláveis no Grok Build (`grok plugin marketplace add` + `grok plugin install <categoria> --trust`).
+- `.cursor-plugin/marketplace.json` - Registro das categorias como plugins instaláveis no Cursor (Customize → From GitHub Repository, ou Dashboard → Plugins & MCPs em times).
+- `.grok-plugin/marketplace.json` - Registro das categorias como plugins instaláveis no Grok Build (`grok plugin marketplace add` + `grok plugin install <categoria>`).
 - `CHANGELOG.md` - Histórico de versões do marketplace e das categorias, no formato Keep a Changelog.
 - `.github/CONTRIBUTING.md` - Guia de contribuição (como adicionar skill, categoria, agent ou integração externa).
 
