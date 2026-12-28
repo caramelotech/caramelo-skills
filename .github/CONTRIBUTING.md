@@ -138,7 +138,7 @@ Rode alguns prompts reais (as frases que motivaram a skill) e confira se ela é 
    | `test:`     | Adição ou correção de testes |
    | `chore:`    | Tarefas de manutenção        |
 
-5. Atualize a tabela de skills no [README.md](../README.md) e registre a mudança em [CHANGELOG.md](../CHANGELOG.md), incrementando a versão da categoria afetada nos dois `plugin.json` (e a versão dos três marketplaces, se a mudança for estrutural - novo caminho, categoria renomeada ou removida).
+5. Registre a mudança em [CHANGELOG.md](../CHANGELOG.md), incrementando a versão da categoria afetada nos dois `plugin.json` (e a versão dos três marketplaces, se a mudança for estrutural - novo caminho, categoria renomeada ou removida). Atualize a tabela de categorias do [README.md](../README.md) só se mudar o que a categoria cobre ou se a categoria for criada, renomeada ou removida: ela não lista skills.
 6. Abra um Pull Request descrevendo a motivação da mudança.
 
 ## Código de Conduta
