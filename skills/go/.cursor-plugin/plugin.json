@@ -1,0 +1,11 @@
+{
+  "name": "go",
+  "version": "1.0.0",
+  "description": "Skills de Go (Golang): fundamentos da linguagem e arquitetura de backend (frameworks web, APIs, sistemas distribuídos, containers, segurança e upgrades), em bases de conhecimento extraídas de livros",
+  "author": {
+    "name": "Caramelo Tech",
+    "url": "https://github.com/caramelotech"
+  },
+  "license": "MIT",
+  "keywords": ["go", "golang", "backend", "architecture", "microservices", "distributed-systems", "grpc", "rest", "kubernetes", "docker", "security", "fundamentals", "design-patterns"]
+}

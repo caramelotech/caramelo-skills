@@ -1,33 +1,28 @@
 # AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) and other coding agents when working with code in this repository.
+Orientações para agentes de código (Claude Code, Cursor, Grok Build e outros) que trabalham neste repositório.
 
-## O que é este repositório
+Este repositório reúne **skills** e **agents** em Markdown, instaláveis como plugins. O passo a passo para criar skill, categoria, agent ou integração está em [`.github/CONTRIBUTING.md`](.github/CONTRIBUTING.md): leia antes de criar um item e parta do modelo em `templates/`.
 
-Coleção de **skills** e **agents** reutilizáveis para desenvolvimento de software. As skills seguem o padrão do repositório [anthropics/skills](https://github.com/anthropics/skills) e podem ser registradas como plugins no Claude Code.
+## O que a estrutura não mostra
 
-## Estrutura
-
-- `skills/` - Skills agrupadas por categoria (`development`, `writing`, `devops`, `design`, `study`, `go`, `career`). Cada categoria é um plugin independente do Claude Code: `skills/<categoria>/.claude-plugin/plugin.json` (manifesto com nome, versão, descrição, autor) + `skills/<categoria>/skills/<nome>/SKILL.md` (a subpasta `skills/` dentro da categoria é a convenção de escaneamento padrão do Claude Code).
-- `skills/<categoria>/shared/` - Arquivos usados por várias skills da categoria, como preferências e perfil. Só existe em algumas.
-- `agents/` - Orquestradores que combinam múltiplas skills. Cada agente tem seu próprio `README.md` descrevendo fluxo de execução, inputs e outputs.
-- `plugins/` - Ainda não existe. É o lugar reservado para integrações com ferramentas externas (VS Code, MCP), que não são os plugins do Claude Code em `skills/`. A primeira integração cria a pasta a partir de `templates/plugin.md`.
-- `templates/` - Templates base para criar novos itens (`skill.md`, `agent.md`, `plugin.md`).
-- `.claude-plugin/marketplace.json` - Registro das categorias como plugins instaláveis no Claude Code (`/plugin marketplace add` + `/plugin install <categoria>@caramelo-skills`).
-- `CHANGELOG.md` - Histórico de versões do marketplace e das categorias, no formato Keep a Changelog.
-- `.github/CONTRIBUTING.md` - Guia de contribuição (como adicionar skill, categoria, agent ou integração externa).
+- Cada pasta `skills/<categoria>/` é um plugin independente, com versão própria. A subpasta `skills/` dentro dela é exigida pelo escaneamento das ferramentas: não renomeie nem mova.
+- As skills leem `skills/<categoria>/shared/` pelo caminho relativo `../../shared/`. Mover uma skill, ou copiar só a pasta dela, quebra essa leitura.
+- Os manifestos são cópias mantidas à mão, e nenhuma automação confere se batem:
+  - `plugin.json` de cada categoria: `.claude-plugin/` e `.cursor-plugin/` têm o mesmo conteúdo.
+  - `marketplace.json` da raiz: `.claude-plugin/`, `.cursor-plugin/` e `.grok-plugin/` listam as mesmas categorias, com a mesma versão. No do Cursor, `source` não leva `./`, a versão fica em `metadata` e a versão de cada categoria não se repete.
+- `plugins/` ainda não existe. O nome está reservado para integrações com ferramentas externas (VS Code, MCP), que não são os plugins de `skills/`.
 
 ## Convenções
 
-- Nomes de pastas e arquivos em `kebab-case` e em inglês; o conteúdo (corpo dos arquivos) é em português.
-- Toda nova skill fica em `skills/<categoria>/skills/<nome-da-skill>/SKILL.md`. Se a categoria não existir, crie-a com `.claude-plugin/plugin.json` próprio e registre-a em `.claude-plugin/marketplace.json`.
-- O frontmatter de cada `SKILL.md` deve ter `name` (kebab-case em inglês) e `description` (em português; é o texto usado pelo Claude para decidir quando a skill deve disparar).
-- O corpo do `SKILL.md` é em pt-BR; exemplos de código devem estar em inglês.
-- Agents devem declarar: tipo (autônomo ou assistido), skills utilizadas (caminho completo `skills/<categoria>/skills/<nome>/SKILL.md`), ferramentas necessárias, fluxo de execução e tabela de inputs/outputs.
-- Plugins de integração externa (`plugins/`) devem declarar: plataforma, versão mínima, dependências, instalação e configuração.
-- Cada categoria encontra as próprias skills, sem registro manual. Só edite a descrição e as keywords do `plugin.json` se a skill nova mudar o que a categoria cobre.
-- Toda mudança em skill sobe a versão da categoria (SemVer, no `plugin.json`), entra no `CHANGELOG.md` e atualiza a tabela do `README.md`. Mudança estrutural (caminho novo, categoria renomeada ou removida) também sobe a versão do marketplace.
+- Pastas e arquivos em `kebab-case` e em inglês. Conteúdo em pt-BR, com exemplos de código em inglês.
+- No frontmatter do `SKILL.md`, `name` é igual ao nome da pasta e `description` é em português. A `description` decide quando a skill dispara: diga o que ela faz e em que pedidos deve ser usada.
+- `allowed-tools` pré-aprova ferramentas, não restringe. Siga a seção "Menor privilégio" do guia de contribuição e nunca libere `Bash`, `Write`, `Edit`, `Read` ou `WebFetch` sem escopo.
+- Ao renomear, mover ou remover uma skill, procure o nome em `agents/`, nas outras skills e no `README.md`: agents e skills chamam umas às outras pelo nome.
 
-## Relação entre itens
+## Ao terminar uma mudança
 
-Agents orquestram skills - ao criar ou modificar um agent, verifique quais skills ele referencia em `skills/`. O agent `code-reviewer` combina `skills/development/skills/code-review` com `skills/development/skills/owasp-check` como exemplo de composição.
+1. **Mudou uma skill:** suba a versão da categoria (SemVer) nos dois `plugin.json` e registre no `CHANGELOG.md`.
+2. **Mudou o que a categoria cobre:** atualize também `description` e `keywords` nos dois `plugin.json`, a `description` nos três `marketplace.json` e a tabela de categorias do `README.md`. A tabela não lista skills: não mexa nela a cada skill nova.
+3. **Mudança estrutural** (caminho novo, categoria criada, renomeada ou removida): suba também a versão dos três `marketplace.json`.
+4. Valide com `claude plugin validate .` e `claude plugin validate ./skills/<categoria>`. Esses comandos não conferem os arquivos do Cursor e do Grok Build.

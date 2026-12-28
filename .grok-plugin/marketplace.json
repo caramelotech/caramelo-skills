@@ -1,0 +1,60 @@
+{
+  "name": "caramelo-skills",
+  "owner": {
+    "name": "Caramelo Tech",
+    "url": "https://github.com/caramelotech/caramelo-skills"
+  },
+  "description": "Skills reutilizáveis para desenvolvimento de software, organizadas por categoria: desenvolvimento, escrita, devops, design, estudos, Go e carreira",
+  "version": "2.4.0",
+  "plugins": [
+    {
+      "name": "development",
+      "source": "./skills/development",
+      "description": "Code quality, review, security (OWASP and web attack checks), testing, commit message, Bruno API collection, local document-to-Markdown conversion, web performance, clean code and product building skills",
+      "category": "developer",
+      "tags": ["code-review", "quality", "commit-plan", "testing", "unit-tests", "owasp", "security", "web-security", "bruno", "api", "markitdown", "markdown", "performance", "clean-code"]
+    },
+    {
+      "name": "writing",
+      "source": "./skills/writing",
+      "description": "Text creation, humanization and documentation skills",
+      "category": "writing",
+      "tags": ["content", "copywriting"]
+    },
+    {
+      "name": "devops",
+      "source": "./skills/devops",
+      "description": "Infrastructure and containerization skills",
+      "category": "devops",
+      "tags": ["docker", "infrastructure"]
+    },
+    {
+      "name": "design",
+      "source": "./skills/design",
+      "description": "Design system application, UX and motion principles, UI design principles and mood-based color palettes for presentations and sites",
+      "category": "design",
+      "tags": ["design-system", "presentation", "branding", "ux", "animation", "ui-design", "color-palette"]
+    },
+    {
+      "name": "study",
+      "source": "./skills/study",
+      "description": "Study and productivity skills: lecture notes, learning any topic or skill, and habit programs for focus, memory and mental blocks",
+      "category": "productivity",
+      "tags": ["study", "lecture-notes", "productivity", "learning", "habits"]
+    },
+    {
+      "name": "go",
+      "source": "./skills/go",
+      "description": "Go (Golang) skills: language fundamentals and backend architecture knowledge bases covering web frameworks, REST, gRPC and GraphQL, microservices, distributed systems, containers, security and upgrades",
+      "category": "developer",
+      "tags": ["go", "golang", "backend", "architecture", "microservices", "distributed-systems"]
+    },
+    {
+      "name": "career",
+      "source": "./skills/career",
+      "description": "Career skills: cover letters, application texts, interview prep and LinkedIn review",
+      "category": "productivity",
+      "tags": ["career", "cover-letter", "job-application", "interview", "linkedin"]
+    }
+  ]
+}
